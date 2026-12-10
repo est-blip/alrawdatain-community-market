@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Heart, ShoppingBag, Menu, X, UserRound, Truck, ChevronDown } from "lucide-react";
+import { Heart, ShoppingBag, Menu, X, UserRound, Truck, ChevronDown, Search } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/context/CartContext";
@@ -8,10 +8,10 @@ import { OFFICIAL_LOGO, OFFICIAL_STORE } from "@/data/official-branding";
 export function SiteHeader() {
   const { count } = useCart();
   const [open, setOpen] = useState(false);
-  return <header className="sticky top-0 z-40 bg-card text-primary">
+  return <header className="store-header sticky top-0 z-40 bg-card text-primary">
     <div className="bg-primary text-primary-foreground">
       <div className="store-wide flex items-center justify-between gap-3 py-1.5 text-xs">
-        <span className="flex items-center gap-2"><Truck size={12} />التوصيل مجاني لجميع أنحاء الكويت</span>
+        <span className="flex items-center gap-2 leading-6"><Truck size={14} className="shrink-0" />التوصيل مجاني لجميع أنحاء الكويت</span>
         <div className="hidden items-center gap-5 sm:flex"><a href={`${OFFICIAL_STORE}/my/orders`}>تتبع الطلب</a><a href={`${OFFICIAL_STORE}/file-a-complaint`}>المساعدة</a><span className="rounded-full border border-primary-foreground/20 px-2"><span className="rounded-full bg-teal px-2 text-teal-foreground">ع</span> <a href="https://store.alrawdatain.com/">EN</a></span></div>
       </div>
     </div>
@@ -25,7 +25,7 @@ export function SiteHeader() {
           <details className="relative"><summary className="flex cursor-pointer list-none items-center gap-1">الدعم <ChevronDown size={12} /></summary><div className="absolute top-7 w-44 rounded-lg border bg-card p-4 shadow-lg"><a href={`${OFFICIAL_STORE}/contactus`} className="block py-2">تواصل معنا</a><a href={`${OFFICIAL_STORE}/file-a-complaint`} className="block py-2">تقديم شكوى</a><a href={`${OFFICIAL_STORE}/faq`} className="block py-2">الأسئلة الشائعة</a><a href={`${OFFICIAL_STORE}/my/orders`} className="block py-2">تتبع الطلب</a></div></details>
         </nav>
         <div className="ms-auto flex items-center gap-1 lg:gap-2">
-
+          <Button asChild variant="ghost" size="icon"><Link to="/products" aria-label="البحث عن المنتجات" title="البحث عن المنتجات"><Search size={18} /></Link></Button>
           <Button asChild variant="ghost" size="icon"><a href={`${OFFICIAL_STORE}/shop/wishlist`} aria-label="المفضلة" title="المفضلة في المتجر الأصلي"><Heart size={18} /></a></Button>
           <Button asChild variant="ghost" size="icon" className="hidden sm:inline-flex"><a href="https://store.alrawdatain.com/web/login" aria-label="حسابي" title="حسابي في المتجر الأصلي"><UserRound size={18} /></a></Button>
           <Button asChild variant="ghost" size="icon" className="relative"><Link to="/cart" aria-label="السلة" title="سلة التسوق"><ShoppingBag size={18} />{count > 0 && <span className="absolute -top-3 -end-2 rounded-full bg-teal px-1 text-[9px] text-teal-foreground">{count}</span>}</Link></Button>
@@ -33,6 +33,6 @@ export function SiteHeader() {
         </div>
       </div>
     </div>
-    {open && <nav id="mobile-navigation" className="store-wide flex flex-col gap-1 border-b py-3 text-sm lg:hidden"><Link to="/" className="rounded-md px-3 py-3 hover:bg-accent" onClick={() => setOpen(false)}>الرئيسية</Link><Link to="/products" className="rounded-md px-3 py-3 hover:bg-accent" onClick={() => setOpen(false)}>المتجر</Link><a href={`${OFFICIAL_STORE}/aboutus`}>قصتنا</a><a href={`${OFFICIAL_STORE}/my/orders`}>تتبع الطلب</a><a href={`${OFFICIAL_STORE}/file-a-complaint`}>المساعدة</a></nav>}
+    {open && <nav id="mobile-navigation" className="store-wide flex flex-col gap-1 border-b py-3 text-sm lg:hidden"><Link to="/" className="rounded-md px-3 py-3 hover:bg-accent" onClick={() => setOpen(false)}>الرئيسية</Link><Link to="/products" className="rounded-md px-3 py-3 hover:bg-accent" onClick={() => setOpen(false)}>المتجر</Link><a className="rounded-md px-3 py-3 hover:bg-accent" href={`${OFFICIAL_STORE}/aboutus`}>قصتنا</a><a className="rounded-md px-3 py-3 hover:bg-accent" href={`${OFFICIAL_STORE}/my/orders`}>تتبع الطلب</a><a className="rounded-md px-3 py-3 hover:bg-accent" href={`${OFFICIAL_STORE}/file-a-complaint`}>المساعدة</a></nav>}
   </header>;
 }

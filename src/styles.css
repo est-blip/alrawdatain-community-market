@@ -57,6 +57,7 @@
   --color-dashboard-ink: var(--dashboard-ink);
   --color-teal-foreground: var(--teal-foreground);
   --color-hero-tint: var(--hero-tint);
+  --shadow-store-header: 0 3px 16px var(--store-shadow);
   --color-membership-background: var(--membership-background);
   --radius-membership-card: 20px;
   --radius-membership-control: 12px;
@@ -112,6 +113,7 @@
   --dashboard-ink: oklch(0.2 0.09 285);
   --teal-foreground: oklch(1 0 0);
   --hero-tint: oklch(0.958 0.01 280);
+  --store-shadow: oklch(0.25 0.03 260 / 6%);
   /* Brand: navy blue like Al Rawdatain */
   --background: oklch(1 0 0);
   --foreground: oklch(0.35 0.065 260);
@@ -239,6 +241,10 @@
 .store-eyebrow { color: var(--teal); font-size: 12px; font-weight: 600; margin-bottom: 10px; }
 .store-title { color: var(--primary); font-size: 30px; line-height: 1.65; font-weight: 500; }
 .store-description { color: var(--muted-foreground); font-size: 14px; line-height: 2; margin-top: 10px; }
+.store-header { box-shadow: var(--shadow-store-header); }
+.product-card { transition: border-color 180ms ease, transform 180ms ease; }
+.store-header a:focus-visible, footer a:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .product-card:hover { transform: translateY(-3px); } }
 @media (max-width: 767px) { .reference-hero { padding-block: 24px; } .store-title { font-size: 24px; } .store-wide, .store-content { width: calc(100% - 32px); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
