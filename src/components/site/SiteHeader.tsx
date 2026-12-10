@@ -11,7 +11,7 @@ export function SiteHeader() {
   return <header className="sticky top-0 z-40 bg-card text-primary">
     <div className="bg-primary text-primary-foreground">
       <div className="store-wide flex items-center justify-between gap-3 py-1.5 text-xs">
-        <span className="flex items-center gap-2"><Truck size={12} />توصيل إلى جميع مناطق الكويت في اليوم التالي</span>
+        <span className="flex items-center gap-2"><Truck size={12} />التوصيل مجاني لجميع أنحاء الكويت</span>
         <div className="hidden items-center gap-5 sm:flex"><a href={`${OFFICIAL_STORE}/my/orders`}>تتبع الطلب</a><a href={`${OFFICIAL_STORE}/file-a-complaint`}>المساعدة</a><span className="rounded-full border border-primary-foreground/20 px-2"><span className="rounded-full bg-teal px-2 text-teal-foreground">ع</span> <a href="https://store.alrawdatain.com/">EN</a></span></div>
       </div>
     </div>

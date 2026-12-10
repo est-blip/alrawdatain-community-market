@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { calculateOrder, checkoutSchema } from '@/lib/order-validation';
 describe('Imported checkout rules', () => {
-  it('uses catalog prices and adds 1.5 KWD below 20', () => {
-    expect(calculateOrder([{productId: 'official-50925', qty: 1}]).total).toBe(2.25);
+  it('offers free delivery throughout Kuwait without a minimum order value', () => {
+    expect(calculateOrder([{productId: 'official-50925', qty: 1}]).total).toBe(0.75);
   });
   it('offers free shipping for orders of at least 20 KWD', () => {
     expect(calculateOrder([{productId: 'official-55403', qty: 5}]).total).toBe(20);

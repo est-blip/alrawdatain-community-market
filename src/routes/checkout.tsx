@@ -14,13 +14,13 @@ export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
       { property: "og:title", content: "إتمام الطلب — الروضتين" },
-      { property: "og:description", content: "أكمل طلبك بسهولة وأمان. توصيل في جميع مناطق الكويت." },
+      { property: "og:description", content: "أكمل طلبك بسهولة وأمان. التوصيل مجاني لجميع أنحاء الكويت." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:image", content: cartHero },
       { name: "twitter:image", content: cartHero },
       { title: "إتمام الطلب — الروضتين" },
-      { name: "description", content: "أكمل طلبك بسهولة وأمان. توصيل في جميع مناطق الكويت." },
+      { name: "description", content: "أكمل طلبك بسهولة وأمان. التوصيل مجاني لجميع أنحاء الكويت." },
     ],
   }),
   component: CheckoutPage,
@@ -34,8 +34,7 @@ const AREAS = [
 function CheckoutPage() {
   const { itemsWithProduct, subtotal, count } = useCart();
   const navigate = useNavigate();
-  const shippingFree = subtotal >= 20;
-  const shipping = shippingFree || subtotal === 0 ? 0 : 1.5;
+  const shipping = 0;
   const total = subtotal + shipping;
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

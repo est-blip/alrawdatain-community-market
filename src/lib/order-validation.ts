@@ -18,6 +18,6 @@ export function calculateOrder(items: Array<{productId: string; qty: number}>) {
     return { productId: product.id, nameAr: product.nameAr, qty: item.qty, price: product.price };
   });
   const subtotal = lines.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const shipping = subtotal === 0 || subtotal >= 20 ? 0 : 1.5;
+  const shipping = 0;
   return { lines, total: Math.round((subtotal + shipping) * 1000) / 1000, itemsCount: lines.reduce((sum, item) => sum + item.qty, 0) };
 }

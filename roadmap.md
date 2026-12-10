@@ -30,5 +30,6 @@
 - [x] Verify standalone OTP input and the unchanged checkout flow on desktop and mobile.
 
 # Storefront improvements
+- [x] Make delivery free throughout Kuwait without a minimum and update order totals and delivery copy.
 - [x] Improve homepage readability, product cards, and navigation without changing prices or checkout.
 - [x] Make catalog search visible on mobile and verify search, filtering, cart, and checkout navigation.

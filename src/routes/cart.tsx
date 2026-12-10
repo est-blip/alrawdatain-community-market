@@ -25,8 +25,7 @@ export const Route = createFileRoute("/cart")({
 
 function CartPage() {
   const { itemsWithProduct, subtotal, count, setQty, remove } = useCart();
-  const shippingFree = subtotal >= 20;
-  const shipping = shippingFree || subtotal === 0 ? 0 : 1.5;
+  const shipping = 0;
   const total = subtotal + shipping;
 
   return (
@@ -110,15 +109,13 @@ function CartPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">التوصيل</span>
-                  <span className={shippingFree ? "font-bold text-primary" : "font-bold"}>
-                    {shippingFree ? "مجاني" : formatKWD(shipping)}
+                  <span className="font-bold text-primary">
+                    مجاني
                   </span>
                 </div>
-                {!shippingFree && (
-                  <div className="rounded-lg bg-accent/60 px-3 py-2 text-xs text-muted-foreground">
-                    أضف {formatKWD(20 - subtotal)} للحصول على توصيل مجاني.
-                  </div>
-                )}
+                <div className="rounded-lg bg-accent/60 px-3 py-2 text-xs text-muted-foreground">
+                  التوصيل مجاني لجميع أنحاء الكويت
+                </div>
                 <div className="my-3 h-px bg-border" />
                 <div className="flex items-baseline justify-between">
                   <span className="font-bold">الإجمالي</span>

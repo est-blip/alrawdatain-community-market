@@ -26,7 +26,7 @@ function PaymentPage() {
   const [draft, setDraft] = useState<CheckoutDraft | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const shipping = subtotal >= 20 || subtotal === 0 ? 0 : 1.5;
+  const shipping = 0;
   const total = subtotal + shipping;
   const submit = useServerFn(submitOrder);
   const mutation = useMutation({ mutationFn: submit });
