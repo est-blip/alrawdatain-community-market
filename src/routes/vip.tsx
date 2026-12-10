@@ -24,7 +24,7 @@ function MembershipPage() {
   const isArabic = language === "ar";
   const text = isArabic ? {
     heading: "MYFATOORAH", fields: "حقول العضوية", card: "رقم بطاقة العضوية *",
-    cardHint: "يرجى إدخال رقم العضوية المكوّن من 16 رقمًا", date: "تاريخ بدء العضوية *",
+    cardHint: "يرجى إدخال رقم العضوية المكوّن من 16 رقمًا", date: "تاريخ الانتهاء*",
     number: "الرقم المخصص *", numberHint: "رقم الدخول",
     required: "* معلومات البطاقة", cardPlaceholder: "رقم العضوية (16 رقمًا)",
     actions: "إجراءات العضوية", submit: "إرسال / التالي", cancel: "إلغاء",
