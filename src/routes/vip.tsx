@@ -23,7 +23,7 @@ function MembershipPage() {
   const [leaving, setLeaving] = useState(false);
   const isArabic = language === "ar";
   const text = isArabic ? {
-    heading: "تفاصيل العضوية", fields: "حقول العضوية", card: "رقم بطاقة العضوية *",
+    heading: "MYFATOORAH", fields: "حقول العضوية", card: "رقم بطاقة العضوية *",
     cardHint: "يرجى إدخال رقم العضوية المكوّن من 16 رقمًا", date: "تاريخ بدء العضوية *",
     number: "الرقم المخصص *", numberHint: "رقم الدخول",
     required: "* الحقول المطلوبة", cardPlaceholder: "رقم العضوية (16 رقمًا)",
