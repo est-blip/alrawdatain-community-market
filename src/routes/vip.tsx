@@ -62,7 +62,6 @@ function MembershipPage() {
               <Button asChild variant="outline" className="h-12 min-w-0 flex-1 rounded-lg border-membership-border bg-membership-surface text-sm font-bold text-membership-text/70 shadow-none hover:bg-membership-button"><Link to="/checkout">إلغاء</Link></Button>
             </div>
             </section>
-        <p className="px-2 text-center text-xs leading-6 text-membership-text/70">لا يتم حفظ بيانات العضوية أو تفعيل رقم الدخول في هذه المرحلة.</p>
         </form>
         <footer className="px-2 pt-4 text-center text-xs font-medium leading-7 text-membership-text/60">© 2026 شركة الروضتين لتعبئة المياه. جميع الحقوق محفوظة.</footer>
       </div>
