@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShoppingBasket, Trash2, Minus, Plus, ArrowLeft, User } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { CheckoutSteps } from "@/components/site/CheckoutSteps";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { useCart } from "@/context/CartContext";
 import { formatKWD } from "@/data/products";
@@ -34,7 +33,7 @@ function CartPage() {
     <div className="min-h-screen bg-cream">
       <SiteHeader />
 
-      <div className="store-wide"><CheckoutSteps active={0} /><div className="flex items-center justify-between border-b border-border pb-5"><h1 className="text-2xl font-medium text-primary">سلة التسوّق</h1><span className="text-xs text-muted-foreground">{count} منتجات</span></div></div>
+      <div className="store-wide pt-8"><div className="flex items-center justify-between border-b border-border pb-5"><h1 className="text-2xl font-medium text-primary">سلة التسوّق</h1><span className="text-xs text-muted-foreground">{count} منتجات</span></div></div>
 
       <section className="mx-auto max-w-6xl px-4 py-10">
         {count === 0 ? (
