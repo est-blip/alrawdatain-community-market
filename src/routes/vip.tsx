@@ -4,7 +4,6 @@ import { Crown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { MembershipSteps } from "@/components/site/MembershipSteps";
 
 export const Route = createFileRoute("/vip")({
   head: () => ({ meta: [
@@ -61,7 +60,6 @@ function MembershipPage() {
   return (
     <main className="membership-page flex min-h-svh flex-col items-center justify-center bg-membership-background p-4 sm:p-6 text-membership-text" dir={isArabic ? "rtl" : "ltr"} lang={language}>
       <div className={`w-full max-w-[400px] min-[375px]:max-w-[440px] md:max-w-[480px] space-y-4 min-[375px]:space-y-5 ${leaving ? "membership-transition-leaving" : "membership-transition"}`}>
-        <MembershipSteps language={language} />
         <form onSubmit={handleSubmit} className="space-y-4 min-[375px]:space-y-5">
           <section aria-labelledby="membership-title" aria-label={text.fields} className="space-y-5 min-[375px]:space-y-6 rounded-[16px] min-[375px]:rounded-membership-card border border-membership-border bg-membership-surface px-4 py-5 min-[375px]:px-6 min-[375px]:py-7 shadow-membership-card">
           <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 text-membership-primary">
