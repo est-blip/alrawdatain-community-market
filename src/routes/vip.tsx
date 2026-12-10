@@ -32,7 +32,7 @@ function MembershipPage() {
         <section aria-labelledby="membership-title" className="rounded-2xl border border-membership-border bg-membership-surface p-6 shadow-membership">
           <header className="flex flex-wrap items-center justify-between gap-2 text-membership-primary">
             <h1 id="membership-title" className="text-xl font-bold leading-8">تفاصيل العضوية</h1>
-            <p className="text-xs font-semibold text-membership-text/70">عضوية VIP</p>
+            <p className="text-xs font-semibold text-membership-text/70">{"\n"}</p>
           </header>
         </section>
         <form onSubmit={handleSubmit} className="space-y-4">
