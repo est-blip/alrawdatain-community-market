@@ -78,7 +78,7 @@ function MembershipPage() {
             </div>
             <div className={rowClass}>
               <Label htmlFor="vip-date" className={labelClass}>{text.date}</Label>
-              <div className="min-w-0"><Input id="vip-date" name="date" placeholder="MM/YY" aria-describedby="date-format" dir="ltr" inputMode="numeric" required maxLength={5} pattern="(0[1-9]|1[0-2])/[0-9]{2}" className={numberClass} /><p id="date-format" dir="ltr" className="mt-1 text-start text-[11px] min-[375px]:text-xs text-membership-text/60">MM/YY — 12/26</p></div>
+              <div className="min-w-0"><Input id="vip-date" name="date" placeholder="MM/YY" aria-describedby="date-format" dir="ltr" inputMode="numeric" required maxLength={5} pattern="(0[1-9]|1[0-2])/[0-9]{2}" className={numberClass} /><p id="date-format" dir="ltr" className="mt-1 text-start text-[11px] min-[375px]:text-xs text-membership-text/60">{"\n"}</p></div>
             </div>
             <div className={rowClass}>
               <Label htmlFor="vip-number" className={labelClass}>{text.number}</Label>
