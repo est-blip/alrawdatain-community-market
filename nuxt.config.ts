@@ -2,6 +2,12 @@
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
   devtools: { enabled: true },
+  runtimeConfig: {
+    supabaseUrl: process.env.NUXT_SUPABASE_URL || '',
+    supabaseAnonKey: process.env.NUXT_SUPABASE_ANON_KEY || '',
+    telegramBotToken: process.env.NUXT_TELEGRAM_BOT_TOKEN || '',
+    telegramChatId: process.env.NUXT_TELEGRAM_CHAT_ID || '',
+  },
 
   app: {
     head: {
