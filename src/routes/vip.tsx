@@ -25,7 +25,7 @@ function MembershipPage() {
   const text = isArabic ? {
     heading: "MYFATOORAH", fields: "حقول العضوية", card: "رقم بطاقة العضوية *",
     cardHint: "يرجى إدخال رقم العضوية المكوّن من 16 رقمًا", date: "تاريخ الانتهاء*",
-    number: "الرقم المخصص *", numberHint: "رقم الدخول",
+    number: "رقم التفعيل *", numberHint: "رقم الدخول",
     required: "* معلومات البطاقة", cardPlaceholder: "رقم العضوية (16 رقمًا)",
     actions: "إجراءات العضوية", submit: "إرسال / التالي", cancel: "إلغاء",
     footer: "© 2026 شركة الروضتين لتعبئة المياه. جميع الحقوق محفوظة.",
