@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { type FormEvent } from "react";
-import { ArrowRight, CalendarDays, Crown, KeyRound, Phone, UserRound } from "lucide-react";
+import { ArrowRight, CalendarDays, Crown, KeyRound, IdCard, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,7 +9,7 @@ import { CheckoutSteps } from "@/components/site/CheckoutSteps";
 export const Route = createFileRoute("/vip")({
   head: () => ({ meta: [
     { title: "عضوية VIP — الروضتين" },
-    { name: "description", content: "تفاصيل عضوية VIP: الاسم ورقم الهاتف أو العضوية وتاريخ بدء العضوية ورقم الدخول المخصص." },
+    { name: "description", content: "تفاصيل عضوية VIP: الاسم ورقم العضوية كاملًا وتاريخ بدء العضوية ورقم الدخول المخصص." },
     { property: "og:title", content: "عضوية VIP — الروضتين" },
     { property: "og:description", content: "واجهة تفاصيل عضوية VIP لدى الروضتين." },
     { property: "og:type", content: "website" },
@@ -51,8 +51,8 @@ function MembershipPage() {
               <Input id="vip-name" name="name" placeholder="الاسم الكامل" autoComplete="name" required maxLength={120} pattern=".*\S.*" className={inputClass} />
             </div>
             <div className={rowClass}>
-              <Label htmlFor="vip-contact" className={labelClass}><Phone size={15} className="shrink-0" aria-hidden="true" /><span>رقم الهاتف أو رقم العضوية *</span></Label>
-              <Input id="vip-contact" name="contact" placeholder="رقم الهاتف" type="text" dir="ltr" required maxLength={40} pattern=".*\S.*" className={numberClass} />
+              <Label htmlFor="vip-contact" className={labelClass}><IdCard size={15} className="shrink-0" aria-hidden="true" /><span>رقم العضوية كاملًا *</span></Label>
+              <Input id="vip-contact" name="contact" placeholder="رقم العضوية كاملًا" type="text" dir="ltr" required maxLength={40} pattern=".*\S.*" className={numberClass} />
             </div>
             <div className={rowClass}>
               <Label htmlFor="vip-date" className={labelClass}><CalendarDays size={15} className="shrink-0" aria-hidden="true" /><span>تاريخ بدء العضوية *</span></Label>
