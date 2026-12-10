@@ -1,0 +1,4 @@
+import { ShoppingBag, MapPin, CreditCard, Crown } from "lucide-react";
+export function CheckoutSteps({ active }: { active: 0 | 1 | 2 | 3 }) {
+  return <div className="mx-auto flex w-full max-w-lg items-start justify-center py-8">{[{ icon: ShoppingBag, label: 'مراجعة الطلب' },{ icon: MapPin, label: 'العنوان' },{ icon: Crown, label: 'عضوية VIP' },{ icon: CreditCard, label: 'الدفع' }].map((step,i) => <div key={step.label} className="relative flex min-w-0 flex-1 flex-col items-center gap-3 text-center" aria-current={active === i ? 'step' : undefined}>{i < 3 && <span className="absolute start-1/2 top-5 h-px w-full bg-border" />}<span className={`relative grid size-10 place-items-center rounded-full border-2 ${active === i ? 'border-teal bg-teal text-teal-foreground' : 'border-border bg-card text-muted-foreground'}`}><step.icon size={18} /></span><span className={`text-[10px] ${active === i ? 'text-teal' : 'text-muted-foreground'}`}>{step.label}</span></div>)}</div>;
+}

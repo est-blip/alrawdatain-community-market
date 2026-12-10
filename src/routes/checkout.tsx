@@ -1,0 +1,167 @@
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { ShoppingBag, User } from "lucide-react";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { CheckoutSteps } from "@/components/site/CheckoutSteps";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { useCart } from "@/context/CartContext";
+import { formatKWD } from "@/data/products";
+import { CHECKOUT_DRAFT_KEY } from "@/lib/checkout-draft";
+import { Button } from "@/components/ui/button";
+import cartHeroAsset from "@/assets/cart-hero.jpg.asset.json";
+const cartHero = cartHeroAsset.url;
+
+
+export const Route = createFileRoute("/checkout")({
+  head: () => ({
+    meta: [
+      { property: "og:title", content: "إتمام الطلب — الروضتين" },
+      { property: "og:description", content: "أكمل طلبك بسهولة وأمان. توصيل في جميع مناطق الكويت." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: cartHero },
+      { name: "twitter:image", content: cartHero },
+      { title: "إتمام الطلب — الروضتين" },
+      { name: "description", content: "أكمل طلبك بسهولة وأمان. توصيل في جميع مناطق الكويت." },
+    ],
+  }),
+  component: CheckoutPage,
+});
+
+const AREAS = [
+  "السالمية", "الجابرية", "حولي", "الفروانية", "الأحمدي", "الجهراء",
+  "بيان", "المنقف", "الفنطاس", "مبارك الكبير", "الفحيحيل", "الشعب", "الرميثية", "السرة",
+];
+
+function CheckoutPage() {
+  const { itemsWithProduct, subtotal, count } = useCart();
+  const navigate = useNavigate();
+  const shippingFree = subtotal >= 20;
+  const shipping = shippingFree || subtotal === 0 ? 0 : 1.5;
+  const total = subtotal + shipping;
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (count === 0) return;
+    const form = new FormData(e.currentTarget);
+    const draft = {
+      customer: String(form.get("name") || ""),
+      phone: String(form.get("phone") || ""),
+      area: String(form.get("area") || ""),
+      address: { block: String(form.get("block") || ""), street: String(form.get("street") || ""), house: String(form.get("house") || ""), notes: String(form.get("notes") || "") },
+    };
+    sessionStorage.setItem(CHECKOUT_DRAFT_KEY, JSON.stringify(draft));
+    await navigate({ to: "/vip" });
+  };
+
+  if (count === 0) {
+    return (
+      <div className="min-h-screen bg-cream">
+        <SiteHeader />
+        <CheckoutHero />
+        <div className="mx-auto max-w-2xl px-4 pb-24 pt-4 text-center">
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-primary/10">
+            <ShoppingBag className="h-9 w-9 text-primary" />
+          </div>
+          <h2 className="mt-6 text-2xl font-black text-foreground">سلتك فارغة</h2>
+          <p className="mt-2 text-sm text-muted-foreground">لم تضف أي منتجات بعد، تصفح تشكيلة مياه الروضتين!</p>
+          <Link to="/products" className="mt-6 inline-block rounded-full bg-primary px-8 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90">متابعة التسوق</Link>
+        </div>
+        <SiteFooter />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-cream">
+      <SiteHeader />
+      <CheckoutHero />
+
+      <section className="mx-auto max-w-6xl px-4 pb-16 pt-2">
+        <form onSubmit={onSubmit} className="grid gap-8 lg:grid-cols-3">
+          <div className="space-y-6 lg:col-span-2">
+            {/* Contact */}
+            <div className="rounded-2xl border border-border bg-card p-6">
+              <h2 className="mb-4 text-lg font-black text-foreground">معلومات التواصل</h2>
+              <div className="grid gap-4 md:grid-cols-2">
+                <Field label="الاسم الكامل" name="name" required />
+                <Field label="رقم الهاتف" name="phone" type="tel" required placeholder="+965 ..." />
+              </div>
+            </div>
+
+            {/* Address */}
+            <div className="rounded-2xl border border-border bg-card p-6">
+              <h2 className="mb-4 text-lg font-black text-foreground">عنوان التوصيل</h2>
+              <div className="grid gap-4 md:grid-cols-2">
+                <div>
+                  <label className="mb-1.5 block text-xs font-bold text-foreground">المنطقة</label>
+                  <select
+                    name="area"
+                    required
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-ring"
+                  >
+                    <option value="">اختر المنطقة</option>
+                    {AREAS.map((a) => <option key={a}>{a}</option>)}
+                  </select>
+                </div>
+                <Field label="القطعة" name="block" required />
+                <Field label="الشارع" name="street" required />
+                <Field label="رقم المنزل" name="house" required />
+                <Field label="ملاحظات (اختياري)" name="notes" placeholder="علامة مميزة، طابق..." />
+              </div>
+            </div>
+
+          </div>
+
+          {/* Summary */}
+          <aside className="lg:sticky lg:top-28 self-start rounded-2xl border border-border bg-card p-6">
+            <h3 className="text-lg font-black text-foreground">ملخص الطلب</h3>
+            <div className="mt-4 max-h-64 space-y-2 overflow-auto pr-1 text-sm">
+              {itemsWithProduct.map((it) => (
+                <div key={it.productId} className="flex justify-between gap-2">
+                  <span className="line-clamp-1 text-muted-foreground">{it.product.nameAr} × {it.qty}</span>
+                  <span className="whitespace-nowrap font-bold">{formatKWD(it.qty * it.product.price)}</span>
+                </div>
+              ))}
+            </div>
+            <div className="my-4 h-px bg-border" />
+            <div className="space-y-2 text-sm">
+              <div className="flex justify-between"><span className="text-muted-foreground">المجموع الفرعي</span><span className="font-bold">{formatKWD(subtotal)}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">التوصيل</span><span className="font-bold">{shipping === 0 ? "مجاني" : formatKWD(shipping)}</span></div>
+              <div className="flex items-baseline justify-between pt-2"><span className="font-bold">الإجمالي</span><span className="text-2xl font-black text-primary">{formatKWD(total)}</span></div>
+            </div>
+            <p className="mt-6 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
+              <User className="h-3.5 w-3.5 shrink-0 text-primary" />
+              الطلب كضيف — لا يلزم إنشاء حساب
+            </p>
+            <Button
+              type="submit"
+              className="mt-3 w-full rounded-full bg-primary py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-70"
+            >
+              المتابعة إلى عضوية VIP
+            </Button>
+          </aside>
+        </form>
+      </section>
+
+      <SiteFooter />
+    </div>
+  );
+}
+
+function Field({ label, name, type = "text", required, placeholder }: { label: string; name: string; type?: string; required?: boolean; placeholder?: string }) {
+  return (
+    <div>
+      <label className="mb-1.5 block text-xs font-bold text-foreground">{label}{required && <span className="text-sale"> *</span>}</label>
+      <input
+        name={name}
+        type={type}
+        required={required}
+        placeholder={placeholder}
+        className="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-ring"
+      />
+    </div>
+  );
+}
+
+function CheckoutHero() {
+  return <section className="store-wide pb-8"><CheckoutSteps active={1} /><div className="border-b border-border pb-5"><h1 className="text-2xl font-medium text-primary">إتمام الطلب</h1><p className="mt-3 text-xs text-muted-foreground">أدخل معلومات التواصل وعنوان التوصيل، ثم تفاصيل عضوية VIP، وبعدها اختر طريقة الدفع.</p></div></section>;
+}

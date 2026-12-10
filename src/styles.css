@@ -1,0 +1,219 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-sale: var(--sale);
+  --color-sale-foreground: var(--sale-foreground);
+  --color-cream: var(--cream);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "Noto Kufi Arabic", "Inter", system-ui, sans-serif;
+  --color-teal: var(--teal);
+  --color-teal-foreground: var(--teal-foreground);
+  --color-hero-tint: var(--hero-tint);
+  --color-membership-background: var(--membership-background);
+  --color-membership-primary: var(--membership-primary);
+  --color-membership-foreground: var(--membership-foreground);
+  --color-membership-text: var(--membership-text);
+  --shadow-membership: 0 4px 6px -1px var(--membership-shadow), 0 2px 4px -2px var(--membership-shadow);
+  --inset-shadow-membership: inset 0 2px 4px var(--membership-shadow);
+  --color-membership-surface: var(--membership-surface);
+  --color-membership-border: var(--membership-border);
+  --color-membership-input: var(--membership-input);
+  --color-membership-button: var(--membership-button);
+  --color-membership-button-hover: var(--membership-button-hover);
+  --color-otp-background: var(--otp-background);
+  --color-otp-surface: var(--otp-surface);
+  --color-otp-text: var(--otp-text);
+  --color-otp-muted: var(--otp-muted);
+  --color-otp-accent: var(--otp-accent);
+  --color-otp-on-accent: var(--otp-on-accent);
+  --color-otp-border: var(--otp-border);
+  --color-otp-input: var(--membership-input);
+  --color-otp-button: var(--membership-button);
+  --color-otp-button-hover: var(--membership-button-hover);
+  --shadow-otp: 0 4px 6px -1px var(--membership-shadow), 0 2px 4px -2px var(--membership-shadow);
+  --inset-shadow-otp: inset 0 2px 4px var(--membership-shadow);
+  --color-verification-attention: var(--verification-attention);
+}
+
+:root {
+  --verification-attention: oklch(0.57 0.12 65);
+  --otp-background: var(--membership-background);
+  --otp-surface: oklch(1 0 0);
+  --otp-text: var(--membership-text);
+  --otp-muted: oklch(0.5 0.015 180);
+  --otp-accent: var(--membership-primary);
+  --otp-on-accent: oklch(1 0 0);
+  --otp-border: var(--membership-border);
+  --membership-background: oklch(from #e5e5e5 l c h);
+  --membership-surface: oklch(1 0 0);
+  --membership-border: oklch(from #d1d5db l c h);
+  --membership-input: oklch(from #f9f9f9 l c h);
+  --membership-button: oklch(from #f3f4f6 l c h);
+  --membership-button-hover: oklch(from #e5e7eb l c h);
+  --membership-primary: oklch(from #0066b3 l c h);
+  --membership-foreground: oklch(1 0 0);
+  --membership-text: oklch(from #1f2937 l c h);
+  --membership-shadow: oklch(0.25 0 0 / 8%);
+  --radius: 0.75rem;
+  --teal: oklch(0.547 0.085 217);
+  --teal-foreground: oklch(1 0 0);
+  --hero-tint: oklch(0.958 0.01 280);
+  /* Brand: navy blue like Al Rawdatain */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.35 0.065 260);
+  --cream: oklch(1 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.05 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.05 260);
+  --primary: oklch(0.267 0.126 285);
+  --primary-foreground: oklch(0.985 0.008 90);
+  --secondary: oklch(0.96 0.01 90);
+  --secondary-foreground: oklch(0.24 0.06 260);
+  --muted: oklch(0.955 0.01 90);
+  --muted-foreground: oklch(0.54 0.083 289);
+  --accent: oklch(0.958 0.01 280);
+  --accent-foreground: oklch(0.24 0.06 260);
+  --destructive: oklch(0.58 0.22 25);
+  --destructive-foreground: oklch(0.985 0.008 90);
+  --border: oklch(0.924 0.014 283);
+  --input: oklch(0.9 0.015 90);
+  --ring: oklch(0.55 0.08 260);
+  --gold: oklch(0.78 0.15 75);
+  --gold-foreground: oklch(0.22 0.05 260);
+  --sale: oklch(0.6 0.2 25);
+  --sale-foreground: oklch(0.985 0.008 90);
+  --chart-1: oklch(0.5 0.15 260);
+  --chart-2: oklch(0.65 0.13 200);
+  --chart-3: oklch(0.7 0.15 75);
+  --chart-4: oklch(0.6 0.2 25);
+  --chart-5: oklch(0.55 0.12 160);
+  --sidebar: oklch(0.24 0.06 260);
+  --sidebar-foreground: oklch(0.985 0.008 90);
+  --sidebar-primary: oklch(0.78 0.15 75);
+  --sidebar-primary-foreground: oklch(0.22 0.05 260);
+  --sidebar-accent: oklch(0.32 0.06 260);
+  --sidebar-accent-foreground: oklch(0.985 0.008 90);
+  --sidebar-border: oklch(0.32 0.06 260);
+  --sidebar-ring: oklch(0.78 0.15 75);
+}
+
+.dark {
+  --verification-attention: oklch(0.8 0.12 75);
+  --otp-background: var(--membership-background);
+  --otp-surface: var(--membership-surface);
+  --otp-text: var(--membership-text);
+  --otp-muted: oklch(0.7 0.015 180);
+  --otp-accent: var(--membership-primary);
+  --otp-on-accent: var(--membership-background);
+  --otp-border: var(--membership-border);
+  --membership-background: oklch(0.2 0 0);
+  --membership-surface: oklch(0.25 0 0);
+  --membership-border: oklch(0.45 0 0);
+  --membership-input: oklch(0.22 0 0);
+  --membership-button: oklch(0.32 0 0);
+  --membership-button-hover: oklch(0.4 0 0);
+  --membership-primary: oklch(0.76 0.12 245);
+  --membership-text: oklch(0.95 0 0);
+  --membership-shadow: oklch(0 0 0 / 20%);
+  --background: oklch(0.18 0.04 260);
+  --foreground: oklch(0.985 0.008 90);
+  --card: oklch(0.24 0.06 260);
+  --card-foreground: oklch(0.985 0.008 90);
+  --popover: oklch(0.24 0.06 260);
+  --popover-foreground: oklch(0.985 0.008 90);
+  --primary: oklch(0.985 0.008 90);
+  --primary-foreground: oklch(0.22 0.05 260);
+  --secondary: oklch(0.3 0.05 260);
+  --secondary-foreground: oklch(0.985 0.008 90);
+  --muted: oklch(0.3 0.05 260);
+  --muted-foreground: oklch(0.75 0.03 260);
+  --accent: oklch(0.3 0.05 260);
+  --accent-foreground: oklch(0.985 0.008 90);
+  --destructive: oklch(0.7 0.19 25);
+  --destructive-foreground: oklch(0.985 0.008 90);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.55 0.05 260);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 150px;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+.store-wide { width: min(1140px, calc(100% - 40px)); margin-inline: auto; }
+.store-content { width: min(1024px, calc(100% - 40px)); margin-inline: auto; }
+.reference-hero { padding-block: 44px 52px; background: var(--hero-tint); }
+.store-eyebrow { color: var(--teal); font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+.store-title { color: var(--primary); font-size: 30px; line-height: 1.65; font-weight: 500; }
+.store-description { color: var(--muted-foreground); font-size: 14px; line-height: 2; margin-top: 10px; }
+@media (max-width: 767px) { .reference-hero { padding-block: 24px; } .store-title { font-size: 24px; } .store-wide, .store-content { width: calc(100% - 32px); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.verification-progress-indicator { animation: verification-progress 1.8s ease-in-out infinite; }
+@keyframes verification-progress {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(310%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .verification-progress-indicator { animation: none; transform: translateX(100%); }
+}

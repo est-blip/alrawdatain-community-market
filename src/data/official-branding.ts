@@ -1,0 +1,11 @@
+import logo from "@/assets/official-logo.png.asset.json";
+import brand1 from "@/assets/official-brand-1.png.asset.json";
+import brand2 from "@/assets/official-brand-2.png.asset.json";
+import brand3 from "@/assets/official-brand-3.png.asset.json";
+import brand4 from "@/assets/official-brand-4.png.asset.json";
+import brand5 from "@/assets/official-brand-5.png.asset.json";
+import featured from "@/assets/official-featured.png.asset.json";
+export const OFFICIAL_LOGO = logo.url;
+export const FEATURED_IMAGE = featured.url;
+export const BRAND_LOGOS = { rawdatain: brand1.url, abyar: brand2.url, watani: brand3.url, bloom: brand4.url, bared: brand5.url };
+export const OFFICIAL_STORE = "https://store.alrawdatain.com/ar";
