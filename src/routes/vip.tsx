@@ -1,6 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { type FormEvent } from "react";
-import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -30,9 +29,6 @@ function MembershipPage() {
   return (
     <main className="flex min-h-svh flex-col items-center justify-center bg-membership-background px-4 py-8 text-membership-text" dir="rtl">
       <div className="w-full max-w-[480px] space-y-4">
-        <Button asChild variant="ghost" className="h-auto gap-2 px-0 py-1 text-xs text-membership-text/70 hover:bg-transparent hover:text-membership-primary">
-          <Link to="/checkout"><ArrowRight aria-hidden="true" />العودة إلى بيانات التوصيل</Link>
-        </Button>
         <section aria-labelledby="membership-title" className="rounded-2xl border border-membership-border bg-membership-surface p-6 shadow-membership">
           <header className="flex flex-wrap items-center justify-between gap-2 text-membership-primary">
             <h1 id="membership-title" className="text-xl font-bold leading-8">تفاصيل العضوية</h1>
