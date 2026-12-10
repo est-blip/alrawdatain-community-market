@@ -129,7 +129,7 @@ function CheckoutPage() {
             </div>
             <p className="mt-6 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
               <User className="h-3.5 w-3.5 shrink-0 text-primary" />
-              الطلب كضيف — لا يلزم إنشاء حساب
+              الطلب كضيف
             </p>
             <Button
               type="submit"
