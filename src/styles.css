@@ -55,6 +55,8 @@
   --color-teal-foreground: var(--teal-foreground);
   --color-hero-tint: var(--hero-tint);
   --color-membership-background: var(--membership-background);
+  --radius-membership-card: 20px;
+  --shadow-membership-card: 0 2px 6px var(--membership-shadow);
   --color-membership-primary: var(--membership-primary);
   --color-membership-foreground: var(--membership-foreground);
   --color-membership-text: var(--membership-text);
@@ -198,6 +200,14 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
   }
+}
+
+:root:not(.dark) .membership-page {
+  --membership-background: #f3f4f6;
+  --membership-surface: #ffffff;
+  --membership-border: #e5e7eb;
+  --membership-primary: #0066cc;
+  --membership-shadow: rgba(0, 0, 0, 0.05);
 }
 
 .store-wide { width: min(1140px, calc(100% - 40px)); margin-inline: auto; }

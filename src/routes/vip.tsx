@@ -42,16 +42,16 @@ function MembershipPage() {
   const rowClass = "grid min-w-0 gap-2";
   const labelClass = "text-start text-sm font-bold leading-6 text-membership-primary";
   return (
-    <main className="flex min-h-svh flex-col items-center justify-center bg-membership-background px-4 py-8 text-membership-text" dir={isArabic ? "rtl" : "ltr"} lang={language}>
+    <main className="membership-page flex min-h-svh flex-col items-center justify-center bg-membership-background px-4 py-8 text-membership-text" dir={isArabic ? "rtl" : "ltr"} lang={language}>
       <div className="w-full max-w-[480px] space-y-4">
-        <section aria-labelledby="membership-title" className="rounded-2xl border border-membership-border bg-membership-surface p-6 shadow-membership">
+        <section aria-labelledby="membership-title" className="rounded-membership-card border border-membership-border bg-membership-surface p-6 shadow-membership-card">
           <header className="flex flex-wrap items-center justify-between gap-2 text-membership-primary">
             <h1 id="membership-title" className="text-xl font-bold leading-8">{text.heading}</h1>
             <Button type="button" variant="outline" size="sm" lang={isArabic ? "en" : "ar"} onClick={() => setLanguage(isArabic ? "en" : "ar")} className="border-membership-border bg-membership-surface text-membership-primary hover:bg-membership-button">{isArabic ? "English" : "العربية"}</Button>
           </header>
         </section>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <section aria-label={text.fields} className="space-y-5 rounded-2xl border border-membership-border bg-membership-surface p-6 shadow-membership">
+          <section aria-label={text.fields} className="space-y-5 rounded-membership-card border border-membership-border bg-membership-surface p-6 shadow-membership-card">
             <div className={rowClass}>
               <Label htmlFor="vip-contact" className={labelClass}>{text.card}</Label>
               <Input id="vip-contact" name="contact" type="text" dir="ltr" inputMode="numeric" required minLength={16} maxLength={16} pattern="[0-9]{16}" title={text.cardHint} className={numberClass} />
@@ -65,7 +65,7 @@ function MembershipPage() {
               <Input id="vip-number" name="number" placeholder={text.numberHint} type="password" dir="ltr" inputMode="numeric" autoComplete="new-password" required maxLength={40} pattern="[0-9]+" className={numberClass} />
             </div>
           </section>
-          <section aria-label={text.actions} className="rounded-2xl border border-membership-border bg-membership-surface p-5 shadow-membership">
+          <section aria-label={text.actions} className="rounded-membership-card border border-membership-border bg-membership-surface p-5 shadow-membership-card">
             <div className="flex gap-3">
               <Button type="submit" className="h-12 min-w-0 flex-1 rounded-lg bg-membership-primary px-2 text-sm font-bold text-membership-foreground shadow-none hover:bg-membership-primary/90">{text.submit}</Button>
               <Button asChild variant="outline" className="h-12 min-w-0 flex-1 rounded-lg border-membership-border bg-membership-surface text-sm font-bold text-membership-text/70 shadow-none hover:bg-membership-button"><Link to="/checkout">{text.cancel}</Link></Button>
