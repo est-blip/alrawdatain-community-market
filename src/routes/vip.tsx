@@ -47,7 +47,7 @@ function MembershipPage() {
           <section aria-label="حقول العضوية" className={`${cardClass} space-y-4`}>
             <p className="text-xs text-membership-text">الحقول المطلوبة <span className="text-membership-primary">*</span></p>
             <div className={rowClass}>
-              <Label htmlFor="vip-contact" className={labelClass}><IdCard size={15} className="shrink-0" aria-hidden="true" /><span>رقم العضوية كاملًا *</span></Label>
+              <Label htmlFor="vip-contact" className={labelClass}><IdCard size={15} className="shrink-0" aria-hidden="true" /><span>رقم بطاقة العضوية *</span></Label>
               <Input id="vip-contact" name="contact" placeholder="رقم العضوية (16 رقمًا)" type="text" dir="ltr" inputMode="numeric" required minLength={16} maxLength={16} pattern="[0-9]{16}" title="يرجى إدخال رقم العضوية المكوّن من 16 رقمًا" className={numberClass} />
             </div>
             <div className={rowClass}>
@@ -55,7 +55,7 @@ function MembershipPage() {
               <div className="min-w-0"><Input id="vip-date" name="date" placeholder="MM/YY" aria-describedby="date-format" dir="ltr" inputMode="numeric" required maxLength={5} pattern="(0[1-9]|1[0-2])/[0-9]{2}" className={numberClass} /><p id="date-format" className="mt-2 text-left text-[10px] text-membership-text/70" dir="ltr">MM/YY — 12/26</p></div>
             </div>
             <div className={rowClass}>
-              <Label htmlFor="vip-number" className={labelClass}><KeyRound size={15} className="shrink-0" aria-hidden="true" /><span>إنشاء رقم مخصص لتسجيل الدخول للعضوية *</span></Label>
+              <Label htmlFor="vip-number" className={labelClass}><KeyRound size={15} className="shrink-0" aria-hidden="true" /><span>الرقم المخصص *</span></Label>
               <Input id="vip-number" name="number" placeholder="رقم الدخول" type="password" dir="ltr" inputMode="numeric" autoComplete="new-password" required maxLength={40} pattern="[0-9]+" className={numberClass} />
             </div>
           </section>
