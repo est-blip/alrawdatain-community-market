@@ -44,3 +44,4 @@ use the editor.
 - Keep VIP membership presentation on its own file route between checkout and payment; never persist the custom login number or claim activated membership because no membership service is connected.
 - Keep the OTP page standalone with no VIP or payment navigation, and unlinked from checkout or site navigation; never transmit, store, or authorize with its input until a real verification provider is connected.
 - Keep the verification-pending route standalone and presentation-only, with no automatic approval or redirect, because no verification provider is connected.
+- Keep membership language switching local to its route and preserve mounted inputs when switching, so translations never store or discard membership entries.
