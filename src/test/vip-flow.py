@@ -37,7 +37,7 @@ async def main():
   await page.locator('select[name="area"]').select_option(label='السالمية')
   await page.get_by_role('button',name='المتابعة إلى عضوية VIP').click()
   await page.wait_for_url('**/vip')
-  assert await page.locator('[aria-current="step"]').inner_text() == 'عضوية VIP'
+  assert await page.locator('[aria-current="step"]').count() == 0
   await page.get_by_role('link',name='العودة إلى بيانات التوصيل').click()
   await page.wait_for_url('**/checkout')
   await page.go_back(wait_until='networkidle')

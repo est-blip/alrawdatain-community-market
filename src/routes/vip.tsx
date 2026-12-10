@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { CheckoutSteps } from "@/components/site/CheckoutSteps";
 
 export const Route = createFileRoute("/vip")({
   head: () => ({ meta: [
@@ -34,12 +33,11 @@ function MembershipPage() {
         <Button asChild variant="ghost" className="h-auto gap-2 px-0 py-1 text-xs text-membership-text/70 hover:bg-transparent hover:text-membership-primary">
           <Link to="/checkout"><ArrowRight aria-hidden="true" />العودة إلى بيانات التوصيل</Link>
         </Button>
-        <section aria-labelledby="membership-title" className="rounded-2xl border border-membership-border bg-membership-surface px-6 pt-6 shadow-membership">
-          <header className="flex flex-wrap items-center justify-between gap-2 border-b border-membership-border/50 pb-4 text-membership-primary">
+        <section aria-labelledby="membership-title" className="rounded-2xl border border-membership-border bg-membership-surface p-6 shadow-membership">
+          <header className="flex flex-wrap items-center justify-between gap-2 text-membership-primary">
             <h1 id="membership-title" className="text-xl font-bold leading-8">تفاصيل العضوية</h1>
             <p className="text-xs font-semibold text-membership-text/70">عضوية VIP</p>
           </header>
-          <CheckoutSteps active={2} />
         </section>
         <form onSubmit={handleSubmit} className="space-y-4">
           <section aria-label="حقول العضوية" className="space-y-5 rounded-2xl border border-membership-border bg-membership-surface p-6 shadow-membership">
