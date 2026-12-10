@@ -1,14 +1,17 @@
 import { useState } from "react";
 import { formatDistanceToNowStrict } from "date-fns";
 import { ar } from "date-fns/locale";
-import { ChevronDown, Inbox, MapPin, Phone, StickyNote } from "lucide-react";
+import { CalendarClock, CreditCard, Inbox, MapPin, Phone, StickyNote } from "lucide-react";
 import type { OrderStatus } from "@/data/orders";
 import { formatKWD } from "@/data/products";
 import { cn } from "@/lib/utils";
 import type { DashboardOrder } from "@/lib/dashboard-stats";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ORDER_STATUSES, STATUS_LABELS, STATUS_TONES } from "./labels";
+import { ORDER_STATUSES, PAYMENT_LABELS, STATUS_LABELS, STATUS_TONES } from "./labels";
 import { Panel } from "./DashboardWidgets";
+
+// Orders are shown in Kuwait time, like the dashboard's daily figures.
+const ORDER_TIME = new Intl.DateTimeFormat("ar-KW", { timeZone: "Asia/Kuwait", dateStyle: "medium", timeStyle: "short" });
 
 type Props = {
   orders: DashboardOrder[];
@@ -63,7 +66,7 @@ export function OrdersFeed({ orders, freshIds, filter, onFilterChange, onStatusC
                 <p className="truncate text-xs text-muted-foreground"><span dir="ltr">{order.id}</span> · {order.area} · {formatDistanceToNowStrict(new Date(order.createdAt), { locale: ar, addSuffix: true })}</p>
               </div>
               <div className="hidden min-w-0 text-xs text-muted-foreground sm:block">
-                <p className="truncate">{order.itemsCount} منتج</p>
+                <p className="truncate">{order.itemsCount} منتج · {PAYMENT_LABELS[order.paymentMethod]}</p>
                 <p className="truncate" dir="ltr" style={{ textAlign: "end" }}>{order.phone}</p>
               </div>
               <p className="text-sm font-bold tabular-nums text-card-foreground sm:order-none">{formatKWD(order.total)}</p>
@@ -88,7 +91,6 @@ export function OrdersFeed({ orders, freshIds, filter, onFilterChange, onStatusC
 }
 
 function OrderDetails({ order }: { order: DashboardOrder }) {
-  const [open, setOpen] = useState(false);
   const { block, street, house, notes } = order.address;
   const addressParts = [
     order.area,
@@ -98,14 +100,11 @@ function OrderDetails({ order }: { order: DashboardOrder }) {
   ].filter(Boolean);
   return (
     <div className="col-span-full">
-      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="flex items-center gap-1 text-xs font-medium text-primary hover:underline">
-        <ChevronDown size={14} className={cn("transition-transform", open && "rotate-180")} />
-        {open ? "إخفاء التفاصيل" : "عرض التفاصيل"}
-      </button>
-      {open && (
-        <div data-testid="order-details" className="mt-2 grid gap-3 rounded-xl bg-muted/50 p-3 text-xs sm:grid-cols-2">
+        <div data-testid="order-details" className="grid gap-3 rounded-xl bg-muted/50 p-3 text-xs sm:grid-cols-2">
           <div className="grid content-start gap-1.5 text-card-foreground">
+            <p className="flex items-center gap-1.5"><CalendarClock size={13} className="shrink-0 text-muted-foreground" /><span>{ORDER_TIME.format(new Date(order.createdAt))}</span></p>
             <p className="flex items-center gap-1.5"><Phone size={13} className="shrink-0 text-muted-foreground" /><span dir="ltr">{order.phone}</span></p>
+            <p className="flex items-center gap-1.5"><CreditCard size={13} className="shrink-0 text-muted-foreground" /><span>{PAYMENT_LABELS[order.paymentMethod]}</span></p>
             <p className="flex items-start gap-1.5"><MapPin size={13} className="mt-0.5 shrink-0 text-muted-foreground" /><span>{addressParts.join("، ")}</span></p>
             {notes && <p className="flex items-start gap-1.5"><StickyNote size={13} className="mt-0.5 shrink-0 text-muted-foreground" /><span>{notes}</span></p>}
           </div>
@@ -117,8 +116,11 @@ function OrderDetails({ order }: { order: DashboardOrder }) {
               </li>
             ))}
           </ul>
+          <p className="flex items-baseline justify-between gap-2 border-t border-border pt-2 font-semibold text-card-foreground sm:col-span-2">
+            <span>الإجمالي ({order.itemsCount} منتج)</span>
+            <span className="tabular-nums">{formatKWD(order.total)}</span>
+          </p>
         </div>
-      )}
     </div>
   );
 }

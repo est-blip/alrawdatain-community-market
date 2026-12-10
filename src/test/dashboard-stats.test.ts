@@ -3,7 +3,7 @@ import { breakdown, dailySeries, hourlySeries, kuwaitDayKey, percentChange, summ
 
 const order = (over: Partial<DashboardOrder>): DashboardOrder => ({
   id: "ORD-1", customer: "عميل", phone: "+96512345678", area: "حولي", total: 5, status: "new",
-  itemsCount: 1, createdAt: "2026-12-10T08:00:00Z", address: {}, items: [], ...over,
+  itemsCount: 1, createdAt: "2026-12-10T08:00:00Z", paymentMethod: "knet", address: {}, items: [], ...over,
 });
 const now = new Date("2026-12-10T12:00:00Z"); // 15:00 in Kuwait
 

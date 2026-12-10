@@ -37,3 +37,4 @@
 - [x] Make catalog search visible on mobile and verify search, filtering, cart, and checkout navigation.
 - [x] لوحة تحكم لحظية على /dashboard
 - [x] دخول المدير باسم مستخدم وكلمة مرور محفوظين كأسرار
+- [x] إظهار كل تفاصيل الطلب في لوحة التحكم دون زر، مع طريقة الدفع

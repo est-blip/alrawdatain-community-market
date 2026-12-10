@@ -9,6 +9,7 @@ export type DashboardOrder = {
   status: OrderStatus;
   itemsCount: number;
   createdAt: string;
+  paymentMethod: "knet" | "cod";
   address: { block?: string; street?: string; house?: string; notes?: string };
   items: Array<{ productId: string; nameAr: string; qty: number; price: number }>;
 };
