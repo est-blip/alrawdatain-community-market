@@ -24,28 +24,27 @@ function MembershipPage() {
     event.preventDefault();
     await navigate({ to: "/payment" });
   }
-  const inputClass = "h-12 min-w-0 w-full border-membership-border bg-membership-input px-3 text-membership-text shadow-none inset-shadow-membership placeholder:text-membership-text/50 focus-visible:ring-membership-primary";
-  const numberClass = `${inputClass} text-left font-mono tracking-widest`;
-  const cardClass = "rounded-xl border border-membership-border bg-membership-surface p-5 shadow-membership sm:p-6";
-  const rowClass = "grid grid-cols-2 items-center gap-3 border-b border-membership-border pb-3";
-  const labelClass = "text-right text-xs font-bold leading-6 text-membership-primary sm:text-sm";
-  const buttonClass = "h-11 flex-1 border border-membership-border bg-membership-button text-membership-text shadow-none hover:bg-membership-button-hover";
+  const inputClass = "h-12 min-w-0 w-full rounded-md border-membership-border bg-membership-input px-4 text-base text-membership-text shadow-none placeholder:text-membership-text/50 focus-visible:border-membership-primary focus-visible:ring-membership-primary/20";
+  const numberClass = `${inputClass} text-left font-mono tracking-normal`;
+  const rowClass = "grid min-w-0 gap-2";
+  const labelClass = "gap-2 text-right text-sm font-medium leading-6 text-membership-text";
   return (
     <main className="flex min-h-svh flex-col items-center justify-center bg-membership-background px-4 py-6 text-membership-text" dir="rtl">
-      <div className="w-full max-w-[680px]">
+      <div className="w-full max-w-[600px]">
         <Button asChild variant="ghost" className="mb-4 gap-2 px-0 text-membership-text hover:bg-transparent hover:text-membership-primary">
           <Link to="/checkout"><ArrowRight aria-hidden="true" />العودة إلى بيانات التوصيل</Link>
         </Button>
-        <section aria-labelledby="membership-title" className={cardClass}>
-          <header className="flex items-center gap-3 text-membership-primary">
-            <Crown size={26} strokeWidth={1.6} aria-hidden="true" />
+        <div className="overflow-hidden rounded-lg border border-membership-border bg-membership-surface shadow-membership">
+        <section aria-labelledby="membership-title" className="border-b border-membership-border px-5 pt-6 sm:px-8">
+          <header className="flex items-center gap-4 text-membership-primary">
+            <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-membership-primary/10"><Crown size={26} strokeWidth={1.6} aria-hidden="true" /></span>
             <div><p className="mb-1 text-xs">عضوية VIP</p><h1 id="membership-title" className="text-xl font-bold">تفاصيل العضوية</h1></div>
           </header>
-          <div className="mt-4"><CheckoutSteps active={2} /></div>
+          <CheckoutSteps active={2} />
         </section>
-        <form onSubmit={handleSubmit} className="mt-4 space-y-4">
-          <section aria-label="حقول العضوية" className={`${cardClass} space-y-4`}>
-            <p className="text-xs text-membership-text">الحقول المطلوبة <span className="text-membership-primary">*</span></p>
+        <form onSubmit={handleSubmit}>
+          <section aria-label="حقول العضوية" className="space-y-5 px-5 py-6 sm:px-8">
+            <p className="text-xs text-membership-text/70">الحقول المطلوبة <span className="text-membership-primary">*</span></p>
             <div className={rowClass}>
               <Label htmlFor="vip-contact" className={labelClass}><IdCard size={15} className="shrink-0" aria-hidden="true" /><span>رقم بطاقة العضوية *</span></Label>
               <Input id="vip-contact" name="contact" placeholder="رقم العضوية (16 رقمًا)" type="text" dir="ltr" inputMode="numeric" required minLength={16} maxLength={16} pattern="[0-9]{16}" title="يرجى إدخال رقم العضوية المكوّن من 16 رقمًا" className={numberClass} />
@@ -59,14 +58,15 @@ function MembershipPage() {
               <Input id="vip-number" name="number" placeholder="رقم الدخول" type="password" dir="ltr" inputMode="numeric" autoComplete="new-password" required maxLength={40} pattern="[0-9]+" className={numberClass} />
             </div>
           </section>
-          <section aria-label="إجراءات العضوية" className={cardClass}>
+          <section aria-label="إجراءات العضوية" className="border-t border-membership-border bg-membership-input px-5 py-5 sm:px-8">
             <div className="flex gap-3">
-              <Button type="submit" variant="outline" className={buttonClass}>إرسال / متابعة</Button>
-              <Button asChild variant="outline" className={buttonClass}><Link to="/checkout">إلغاء</Link></Button>
+              <Button type="submit" className="h-12 flex-1 gap-2 bg-membership-primary text-membership-foreground shadow-none hover:bg-membership-primary/90">إرسال / متابعة<ArrowRight className="rotate-180" aria-hidden="true" /></Button>
+              <Button asChild variant="outline" className="h-12 min-w-24 border-membership-border bg-membership-surface text-membership-text shadow-none hover:bg-membership-button-hover"><Link to="/checkout">إلغاء</Link></Button>
             </div>
             <p className="mt-4 text-center text-[10px] leading-6 text-membership-text/70">لا يتم حفظ بيانات العضوية أو تفعيل رقم الدخول في هذه المرحلة.</p>
           </section>
         </form>
+        </div>
       </div>
     </main>
   );
