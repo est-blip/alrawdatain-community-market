@@ -42,7 +42,7 @@ function CheckoutPage() {
     const form = new FormData(e.currentTarget);
     const draft = {
       customer: String(form.get("name") || ""),
-      phone: String(form.get("phone") || ""),
+      phone: `+965${String(form.get("phone") || "")}`,
       area: String(form.get("area") || ""),
       address: { block: String(form.get("block") || ""), street: String(form.get("street") || ""), house: String(form.get("house") || ""), notes: String(form.get("notes") || "") },
     };
@@ -74,14 +74,32 @@ function CheckoutPage() {
       <CheckoutHero />
 
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-2">
-        <form onSubmit={onSubmit} className="grid gap-8 lg:grid-cols-3">
+        <form onSubmit={onSubmit} className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
             {/* Contact */}
             <div className="rounded-2xl border border-border bg-card p-6">
               <h2 className="mb-4 text-lg font-black text-foreground">معلومات التواصل</h2>
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <Field label="الاسم الكامل" name="name" required />
-                <Field label="رقم الهاتف" name="phone" type="tel" required placeholder="+965 ..." />
+                <div>
+                  <label htmlFor="checkout-phone" className="mb-1.5 block text-xs font-bold text-foreground">رقم الهاتف<span className="text-sale"> *</span></label>
+                  <div dir="ltr" className="flex items-center overflow-hidden rounded-lg border border-input bg-background focus-within:border-ring">
+                    <span className="shrink-0 border-r border-input px-3 text-sm text-foreground">+965</span>
+                    <input
+                      id="checkout-phone"
+                      name="phone"
+                      type="tel"
+                      inputMode="numeric"
+                      autoComplete="tel-national"
+                      required
+                      minLength={8}
+                      maxLength={8}
+                      pattern="[0-9]{8}"
+                      title="أدخل رقم الهاتف المكوّن من 8 أرقام بعد +965"
+                      className="w-0 min-w-0 flex-1 bg-background px-3 py-2.5 text-left text-sm outline-none"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
 

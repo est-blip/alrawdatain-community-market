@@ -35,7 +35,7 @@ async def main():
   for name, value in {'name':'عميل تجريبي','phone':'90000000','block':'1','street':'2','house':'3'}.items():
    await page.locator(f'input[name="{name}"]').fill(value)
   await page.locator('select[name="area"]').select_option(label='السالمية')
-  await page.get_by_role('button',name='المتابعة إلى عضوية VIP').click()
+  await page.get_by_role('button',name='المتابعة إلى الدفع').click()
   await page.wait_for_url('**/vip')
   assert await page.locator('[aria-current="step"]').count() == 0
   await page.get_by_role('link',name='العودة إلى بيانات التوصيل').click()
@@ -55,7 +55,7 @@ async def main():
   await page.wait_for_url('**/payment')
   await page.get_by_role('heading',name='اختر طريقة الدفع',exact=True).wait_for()
   assert await page.locator('[aria-current="step"]').inner_text() == 'الدفع'
-  await page.get_by_text('عميل تجريبي — 90000000',exact=True).wait_for()
+  await page.get_by_text('عميل تجريبي — +96590000000',exact=True).wait_for()
   await page.get_by_text('السالمية، قطعة 1، شارع 2، منزل 3',exact=True).wait_for()
   assert not await page.get_by_role('button',name='تأكيد الطلب',exact=True).is_disabled()
   await page.screenshot(path='/tmp/browser/vip/checkout-payment.png')
