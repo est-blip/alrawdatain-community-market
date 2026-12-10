@@ -162,5 +162,5 @@ function Field({ label, name, type = "text", required, placeholder }: { label: s
 }
 
 function CheckoutHero() {
-  return <section className="store-wide py-8"><div className="border-b border-border pb-5"><h1 className="text-2xl font-medium text-primary">إتمام الطلب</h1><p className="mt-3 text-xs text-muted-foreground">أدخل معلومات التواصل وعنوان التوصيل، ثم تفاصيل عضوية VIP، وبعدها اختر طريقة الدفع.</p></div></section>;
+  return <section className="store-wide py-8"><div className="border-b border-border pb-5"><h1 className="text-2xl font-medium text-primary">إتمام الطلب</h1><p className="mt-3 text-xs text-muted-foreground">أدخل معلومات التواصل وعنوان التوصيل، وبعدها قم باتمام عملية الدفع</p></div></section>;
 }
