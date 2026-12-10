@@ -3,6 +3,7 @@ import { type FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { MembershipSteps } from "@/components/site/MembershipSteps";
 
 export const Route = createFileRoute("/vip")({
   head: () => ({ meta: [
@@ -19,56 +20,71 @@ export const Route = createFileRoute("/vip")({
 function MembershipPage() {
   const navigate = useNavigate();
   const [language, setLanguage] = useState<"ar" | "en">("ar");
+  const [leaving, setLeaving] = useState(false);
   const isArabic = language === "ar";
   const text = isArabic ? {
     heading: "تفاصيل العضوية", fields: "حقول العضوية", card: "رقم بطاقة العضوية *",
     cardHint: "يرجى إدخال رقم العضوية المكوّن من 16 رقمًا", date: "تاريخ بدء العضوية *",
-    dateHint: "الشهر / السنة — 12/26", number: "الرقم المخصص *", numberHint: "رقم الدخول",
-    actions: "إجراءات العضوية", submit: "إرسال / متابعة", cancel: "إلغاء",
+    number: "الرقم المخصص *", numberHint: "رقم الدخول",
+    required: "* الحقول المطلوبة", cardPlaceholder: "رقم العضوية (16 رقمًا)",
+    actions: "إجراءات العضوية", submit: "إرسال/التالي", cancel: "إلغاء",
     footer: "© 2026 شركة الروضتين لتعبئة المياه. جميع الحقوق محفوظة.",
   } : {
     heading: "Membership details", fields: "Membership fields", card: "Membership card number *",
     cardHint: "Enter your 16-digit membership number", date: "Membership start date *",
-    dateHint: "Month / Year — 12/26", number: "Custom number *", numberHint: "Login number",
-    actions: "Membership actions", submit: "Submit / Continue", cancel: "Cancel",
+    number: "Custom number *", numberHint: "Login number",
+    required: "* Required fields", cardPlaceholder: "Membership number (16 digits)",
+    actions: "Membership actions", submit: "Submit / Next", cancel: "Cancel",
     footer: "© 2026 Al Rawdatain Water Bottling Company. All rights reserved.",
   };
+  async function changeStep(to: "/payment" | "/checkout") {
+    if (leaving) return;
+    setLeaving(true);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      await new Promise<void>((resolve) => window.setTimeout(resolve, 180));
+    }
+    try {
+      await navigate({ to });
+    } finally {
+      setLeaving(false);
+    }
+  }
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    await navigate({ to: "/payment" });
+    await changeStep("/payment");
   }
-  const inputClass = "h-11 min-w-0 w-full rounded-lg border-membership-border bg-membership-input px-4 text-lg text-membership-text shadow-none placeholder:text-membership-text/40 focus-visible:border-membership-primary focus-visible:bg-membership-surface focus-visible:ring-[3px] focus-visible:ring-membership-primary/15";
-  const numberClass = `${inputClass} text-left font-mono tracking-normal`;
-  const rowClass = "grid min-w-0 gap-2";
+  const inputClass = "h-[52px] min-w-0 w-full rounded-membership-control border border-membership-border bg-membership-input px-4 text-base text-membership-text shadow-none placeholder:text-membership-text/40 transition-[scale,border-color,box-shadow] duration-200 focus-visible:scale-[1.01] focus-visible:border-membership-primary focus-visible:ring-[3px] focus-visible:ring-membership-primary/15 motion-reduce:transition-none motion-reduce:focus-visible:scale-100";
+  const numberClass = `${inputClass} tracking-normal`;
+  const rowClass = "grid min-w-0 gap-4";
   const labelClass = "text-start text-sm font-bold leading-6 text-membership-primary";
   return (
     <main className="membership-page flex min-h-svh flex-col items-center justify-center bg-membership-background px-4 py-8 text-membership-text" dir={isArabic ? "rtl" : "ltr"} lang={language}>
-      <div className="w-full max-w-[480px] space-y-4">
-        <section aria-labelledby="membership-title" className="rounded-membership-card border border-membership-border bg-membership-surface p-6 shadow-membership-card">
+      <div className={`w-full max-w-[480px] space-y-5 ${leaving ? "membership-transition-leaving" : "membership-transition"}`}>
+        <MembershipSteps language={language} />
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <section aria-labelledby="membership-title" aria-label={text.fields} className="space-y-6 rounded-membership-card border border-membership-border bg-membership-surface p-6 shadow-membership-card">
           <header className="flex flex-wrap items-center justify-between gap-2 text-membership-primary">
             <h1 id="membership-title" className="text-xl font-bold leading-8">{text.heading}</h1>
             <Button type="button" variant="outline" size="sm" lang={isArabic ? "en" : "ar"} onClick={() => setLanguage(isArabic ? "en" : "ar")} className="border-membership-border bg-membership-surface text-membership-primary hover:bg-membership-button">{isArabic ? "English" : "العربية"}</Button>
           </header>
-        </section>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <section aria-label={text.fields} className="space-y-5 rounded-membership-card border border-membership-border bg-membership-surface p-6 shadow-membership-card">
+          <p className="text-sm font-semibold text-membership-primary">{text.required}</p>
             <div className={rowClass}>
               <Label htmlFor="vip-contact" className={labelClass}>{text.card}</Label>
-              <Input id="vip-contact" name="contact" type="text" dir="ltr" inputMode="numeric" required minLength={16} maxLength={16} pattern="[0-9]{16}" title={text.cardHint} className={numberClass} />
+              <Input id="vip-contact" name="contact" placeholder={text.cardPlaceholder} type="text" dir={isArabic ? "rtl" : "ltr"} inputMode="numeric" required minLength={16} maxLength={16} pattern="[0-9]{16}" title={text.cardHint} className={numberClass} />
             </div>
             <div className={rowClass}>
               <Label htmlFor="vip-date" className={labelClass}>{text.date}</Label>
-              <div className="min-w-0"><Input id="vip-date" name="date" placeholder="MM/YY" aria-describedby="date-format" dir="ltr" inputMode="numeric" required maxLength={5} pattern="(0[1-9]|1[0-2])/[0-9]{2}" className={`${numberClass} max-w-36 text-center`} /><p id="date-format" className="mt-2 text-xs text-membership-text/60">{text.dateHint}</p></div>
+              <div className="min-w-0"><Input id="vip-date" name="date" placeholder="MM/YY" aria-describedby="date-format" dir="ltr" inputMode="numeric" required maxLength={5} pattern="(0[1-9]|1[0-2])/[0-9]{2}" className={numberClass} /><p id="date-format" dir="ltr" className="mt-2 text-start text-xs text-membership-text/60">MM/YY — 12/26</p></div>
             </div>
             <div className={rowClass}>
               <Label htmlFor="vip-number" className={labelClass}>{text.number}</Label>
-              <Input id="vip-number" name="number" placeholder={text.numberHint} type="password" dir="ltr" inputMode="numeric" autoComplete="new-password" required maxLength={40} pattern="[0-9]+" className={numberClass} />
+              <Input id="vip-number" name="number" placeholder={text.numberHint} type="password" dir={isArabic ? "rtl" : "ltr"} inputMode="numeric" autoComplete="new-password" required maxLength={40} pattern="[0-9]+" className={numberClass} />
             </div>
           </section>
-          <section aria-label={text.actions} className="rounded-membership-card border border-membership-border bg-membership-surface p-5 shadow-membership-card">
-            <div className="flex gap-3">
-              <Button type="submit" className="h-12 min-w-0 flex-1 rounded-lg bg-membership-primary px-2 text-sm font-bold text-membership-foreground shadow-none hover:bg-membership-primary/90">{text.submit}</Button>
-              <Button asChild variant="outline" className="h-12 min-w-0 flex-1 rounded-lg border-membership-border bg-membership-surface text-sm font-bold text-membership-text/70 shadow-none hover:bg-membership-button"><Link to="/checkout">{text.cancel}</Link></Button>
+          <section aria-label={text.actions} className="rounded-membership-card border border-membership-border bg-membership-surface p-6 shadow-membership-card">
+            <div className="flex gap-2">
+              <Button type="submit" disabled={leaving} className="h-[52px] min-w-0 flex-1 rounded-membership-control bg-membership-primary px-2 text-sm font-bold text-membership-foreground shadow-none transition-[background-color,scale] duration-200 hover:bg-membership-primary/90 hover:scale-[1.02] motion-reduce:transition-none motion-reduce:hover:scale-100">{text.submit}</Button>
+              <Button asChild variant="outline" disabled={leaving} className="h-[52px] min-w-0 flex-1 rounded-membership-control border-membership-border bg-membership-button text-sm font-bold text-membership-text/70 shadow-none transition-[background-color,scale] duration-200 hover:bg-membership-button-hover hover:scale-[1.02] motion-reduce:transition-none motion-reduce:hover:scale-100"><Link to="/checkout" onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); void changeStep("/checkout"); }}>{text.cancel}</Link></Button>
             </div>
             </section>
         </form>

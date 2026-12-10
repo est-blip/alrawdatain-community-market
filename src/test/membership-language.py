@@ -19,6 +19,7 @@ async def main():
         await page.locator('select[name="area"]').select_option(label='السالمية')
         await page.get_by_role('button', name='المتابعة إلى الدفع').click()
         await page.wait_for_url('**/vip')
+        await page.wait_for_load_state('networkidle')
         await page.get_by_role('button', name='English', exact=True).click()
         await page.locator('#vip-contact').fill('1234567890123456')
         await page.locator('#vip-date').fill('12/26')
@@ -35,7 +36,7 @@ async def main():
         await page.set_viewport_size({'width': 390, 'height': 844})
         await page.screenshot(path=str(screenshots / 'english-mobile.png'))
         assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-        await page.get_by_role('button', name='Submit / Continue', exact=True).click()
+        await page.get_by_role('button', name='Submit / Next', exact=True).click()
         await page.wait_for_url('**/payment')
         await page.get_by_role('heading', name='اختر طريقة الدفع', exact=True).wait_for()
         assert not errors, errors

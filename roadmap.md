@@ -19,6 +19,8 @@
 - [x] Fix the order confirmation page crashing when opened without an order number.
 
 # VIP membership interface
+- [x] Match the precise membership card, field and action dimensions and restore its four-step progress display.
+- [x] Verify entrance/exit motion, focus/hover effects, both languages and mobile checkout continuation.
 - [x] Add an Arabic membership form with a light gray background, centered white card, dark red header, and required membership fields.
 - [x] Verify membership preview and mobile layout without adding authentication or data storage.
 - [x] Route delivery details through VIP membership before payment and verify the full navigation flow.

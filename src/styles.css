@@ -56,6 +56,7 @@
   --color-hero-tint: var(--hero-tint);
   --color-membership-background: var(--membership-background);
   --radius-membership-card: 20px;
+  --radius-membership-control: 12px;
   --shadow-membership-card: 0 2px 6px var(--membership-shadow);
   --color-membership-primary: var(--membership-primary);
   --color-membership-foreground: var(--membership-foreground);
@@ -207,7 +208,23 @@
   --membership-surface: #ffffff;
   --membership-border: #e5e7eb;
   --membership-primary: #0066cc;
-  --membership-shadow: rgba(0, 0, 0, 0.05);
+  --membership-input: #f9fafb;
+  --membership-button: #f3f4f6;
+  --membership-shadow: rgba(0, 0, 0, 0.06);
+}
+
+.membership-transition { animation: membership-enter 280ms ease-out both; }
+.membership-transition-leaving { animation: membership-leave 180ms ease-in both; }
+@keyframes membership-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes membership-leave {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .membership-transition, .membership-transition-leaving { animation: none; }
 }
 
 .store-wide { width: min(1140px, calc(100% - 40px)); margin-inline: auto; }
