@@ -34,7 +34,9 @@ async def main():
         await page.locator('#vip-date').fill('12/26')
         await page.locator('#vip-number').fill('123456')
         await page.get_by_role('button', name='إرسال / التالي', exact=True).click()
-        await page.wait_for_url('**/payment')
+        await page.wait_for_url('**/verification-pending')
+        await page.get_by_role('heading', name='جاري التحقق من البيانات...').wait_for()
+        await page.goto('http://localhost:8080/payment')
         await page.get_by_text('عميل تجريبي — +96590000000', exact=True).wait_for()
         assert not errors, errors
         print('PASS: fixed +965 prefix; eight required local digits; complete phone displayed at payment. No order submitted.')

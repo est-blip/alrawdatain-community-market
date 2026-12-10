@@ -8,7 +8,7 @@ async def main():
   errors=[]
   page.on('pageerror',lambda e:errors.append(str(e)))
   await page.goto('http://localhost:8080/vip',wait_until='networkidle')
-  await page.get_by_role('heading',name='تفاصيل العضوية').wait_for()
+  await page.get_by_role('heading',name='MYFATOORAH').wait_for()
   for field in ['#vip-contact', '#vip-date', '#vip-number']:
    assert await page.locator(field).evaluate('(input) => input.validity.valueMissing'), field
   await page.goto('http://localhost:8080/otp',wait_until='networkidle')
@@ -52,7 +52,10 @@ async def main():
   await page.screenshot(path='/tmp/browser/vip/checkout-vip-mobile.png')
   assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth')
   await page.get_by_role('button',name='إرسال / التالي').click()
-  await page.wait_for_url('**/payment')
+  await page.wait_for_url('**/verification-pending')
+  await page.get_by_role('heading',name='جاري التحقق من البيانات...').wait_for()
+  await page.wait_for_url('**/verification-pending')
+  await page.goto('http://localhost:8080/payment')
   await page.get_by_role('heading',name='اختر طريقة الدفع',exact=True).wait_for()
   assert await page.locator('[aria-current="step"]').inner_text() == 'الدفع'
   await page.get_by_text('عميل تجريبي — +96590000000',exact=True).wait_for()
@@ -60,7 +63,7 @@ async def main():
   assert not await page.get_by_role('button',name='تأكيد الطلب',exact=True).is_disabled()
   await page.screenshot(path='/tmp/browser/vip/checkout-payment.png')
   assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-  print('PASS: standalone OTP; checkout -> VIP -> payment unchanged; required fields; invalid month rejected; six-digit input; mobile layout; delivery details preserved. No order submitted. Page errors:',errors)
+  print('PASS: standalone OTP; checkout -> VIP -> verification pending; payment page still reachable; required fields; invalid month rejected; six-digit input; mobile layout; delivery details preserved. No order submitted. Page errors:',errors)
   assert not errors
   await browser.close()
 asyncio.run(main())

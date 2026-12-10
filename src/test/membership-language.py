@@ -37,10 +37,10 @@ async def main():
         await page.screenshot(path=str(screenshots / 'english-mobile.png'))
         assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         await page.get_by_role('button', name='Submit / Next', exact=True).click()
-        await page.wait_for_url('**/payment')
-        await page.get_by_role('heading', name='اختر طريقة الدفع', exact=True).wait_for()
+        await page.wait_for_url('**/verification-pending')
+        await page.get_by_role('heading', name='جاري التحقق من البيانات...').wait_for()
         assert not errors, errors
-        print('PASS: language switching retains inputs; English form continues to payment; no overflow or page errors.')
+        print('PASS: language switching retains inputs; English form continues to verification pending; no overflow or page errors.')
         await browser.close()
 
 

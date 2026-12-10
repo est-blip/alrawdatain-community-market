@@ -37,7 +37,7 @@ function MembershipPage() {
     actions: "Membership actions", submit: "Submit / Next", cancel: "Cancel",
     footer: "© 2026 Al Rawdatain Water Bottling Company. All rights reserved.",
   };
-  async function changeStep(to: "/payment" | "/checkout") {
+  async function changeStep(to: "/verification-pending" | "/checkout") {
     if (leaving) return;
     setLeaving(true);
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -51,7 +51,7 @@ function MembershipPage() {
   }
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    await changeStep("/payment");
+    await changeStep("/verification-pending");
   }
   const inputClass = "h-[46px] min-[375px]:h-[52px] min-w-0 w-full rounded-membership-control border border-membership-border bg-membership-input px-4 text-sm min-[375px]:text-[15px] md:text-[15px] text-membership-text shadow-none placeholder:text-membership-text/40 transition-[scale,border-color,box-shadow] duration-200 focus-visible:scale-[1.01] focus-visible:border-membership-primary focus-visible:ring-[3px] focus-visible:ring-membership-primary/15 motion-reduce:transition-none motion-reduce:focus-visible:scale-100";
   const numberClass = `${inputClass} tracking-normal`;
