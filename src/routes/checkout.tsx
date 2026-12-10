@@ -135,7 +135,7 @@ function CheckoutPage() {
               type="submit"
               className="mt-3 w-full rounded-full bg-primary py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-70"
             >
-              المتابعة إلى عضوية VIP
+              المتابعة إلى الدفع
             </Button>
           </aside>
         </form>
