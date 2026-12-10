@@ -42,7 +42,7 @@ async def main():
   await page.wait_for_url('**/checkout')
   await page.go_back(wait_until='networkidle')
   await page.locator('#vip-name').fill('عضو تجريبي')
-  await page.locator('#vip-contact').fill('90000000')
+  await page.locator('#vip-contact').fill('1234567890123456')
   await page.locator('#vip-date').fill('13/26')
   await page.locator('#vip-number').fill('123456')
   assert not await page.locator('form').evaluate('(form) => form.checkValidity()')

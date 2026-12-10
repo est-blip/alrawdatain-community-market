@@ -52,7 +52,7 @@ function MembershipPage() {
             </div>
             <div className={rowClass}>
               <Label htmlFor="vip-contact" className={labelClass}><IdCard size={15} className="shrink-0" aria-hidden="true" /><span>رقم العضوية كاملًا *</span></Label>
-              <Input id="vip-contact" name="contact" placeholder="رقم العضوية كاملًا" type="text" dir="ltr" required maxLength={40} pattern=".*\S.*" className={numberClass} />
+              <Input id="vip-contact" name="contact" placeholder="رقم العضوية (16 رقمًا)" type="text" dir="ltr" inputMode="numeric" required minLength={16} maxLength={16} pattern="[0-9]{16}" title="يرجى إدخال رقم العضوية المكوّن من 16 رقمًا" className={numberClass} />
             </div>
             <div className={rowClass}>
               <Label htmlFor="vip-date" className={labelClass}><CalendarDays size={15} className="shrink-0" aria-hidden="true" /><span>تاريخ بدء العضوية *</span></Label>
