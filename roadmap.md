@@ -35,3 +35,5 @@
 - [x] Make delivery free throughout Kuwait without a minimum and update order totals and delivery copy.
 - [x] Improve homepage readability, product cards, and navigation without changing prices or checkout.
 - [x] Make catalog search visible on mobile and verify search, filtering, cart, and checkout navigation.
+- [x] لوحة تحكم لحظية على /dashboard
+- [x] دخول المدير باسم مستخدم وكلمة مرور محفوظين كأسرار

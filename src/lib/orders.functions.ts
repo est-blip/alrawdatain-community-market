@@ -32,6 +32,18 @@ export const fetchOrders = createServerFn({ method: 'GET' })
     return data.map(row => ({ id: row.id, customer: row.customer, phone: row.phone, area: row.area, total: Number(row.total), status: row.status as 'new' | 'processing' | 'delivered' | 'cancelled', itemsCount: row.items_count, createdAt: row.created_at, paymentMethod: row.payment_method as 'knet' | 'cod', address: (row.address ?? {}) as { block?: string; street?: string; house?: string; notes?: string }, items: (Array.isArray(row.items) ? row.items : []) as Array<{ productId: string; nameAr: string; qty: number; price: number }> }));
   });
 
+// Live dashboard: the last 8 days of orders (enough for today, yesterday and the 7-day chart).
+export const fetchDashboardOrders = createServerFn({ method: 'GET' })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data: allowed, error: roleError } = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' });
+    if (roleError || !allowed) throw new Error('غير مصرح لك بعرض لوحة التحكم');
+    const since = new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString();
+    const { data, error } = await context.supabase.from('orders').select('*').gte('created_at', since).order('created_at', { ascending: false }).limit(2000);
+    if (error) throw new Error('تعذر تحميل الطلبات');
+    return data.map(row => ({ id: row.id, customer: row.customer, phone: row.phone, area: row.area, total: Number(row.total), status: row.status as 'new' | 'processing' | 'delivered' | 'cancelled', itemsCount: row.items_count, createdAt: row.created_at, paymentMethod: row.payment_method as 'knet' | 'cod', items: (Array.isArray(row.items) ? row.items : []) as Array<{ productId: string; nameAr: string; qty: number; price: number }> }));
+  });
+
 export const updateAdminProfile = createServerFn({ method: 'POST' })
   .middleware([requireSupabaseAuth])
   .inputValidator(input => z.object({ displayName: z.string().trim().min(1).max(80), avatarUrl: z.union([z.literal(''), z.string().trim().url().startsWith('https://').max(500)]) }).parse(input))

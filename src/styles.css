@@ -52,6 +52,9 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --font-sans: "Noto Kufi Arabic", "Inter", system-ui, sans-serif;
   --color-teal: var(--teal);
+  --color-live: var(--live);
+  --color-dashboard-canvas: var(--dashboard-canvas);
+  --color-dashboard-ink: var(--dashboard-ink);
   --color-teal-foreground: var(--teal-foreground);
   --color-hero-tint: var(--hero-tint);
   --color-membership-background: var(--membership-background);
@@ -104,6 +107,9 @@
   --membership-shadow: oklch(0.25 0 0 / 8%);
   --radius: 0.75rem;
   --teal: oklch(0.547 0.085 217);
+  --live: oklch(0.66 0.17 152);
+  --dashboard-canvas: oklch(0.972 0.006 285);
+  --dashboard-ink: oklch(0.2 0.09 285);
   --teal-foreground: oklch(1 0 0);
   --hero-tint: oklch(0.958 0.01 280);
   /* Brand: navy blue like Al Rawdatain */
@@ -243,4 +249,13 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .verification-progress-indicator { animation: none; transform: translateX(100%); }
+}
+
+/* Live dashboard: a brief highlight on orders that just arrived. */
+@theme {
+  --animate-row-flash: row-flash 2.4s ease-out;
+  @keyframes row-flash {
+    0% { background-color: color-mix(in oklab, var(--live) 22%, transparent); }
+    100% { background-color: transparent; }
+  }
 }

@@ -37,6 +37,9 @@ use the editor.
 - Source sample orders and customers are demonstration data, not migrated production records; label them separately from new orders.
 - Private administrator profile fields live in profiles; roles remain separate in user_roles.
 - The former /admin path is a permanent redirect to /, not an administration UI; retain existing stored orders and access policies to avoid data loss.
+- The live dashboard lives at /dashboard under the _authenticated gate and re-checks the admin role on the server; it stays unlinked from storefront navigation.
+- Administrator sign-in compares the ADMIN_USERNAME/ADMIN_PASSWORD secrets on the server, then signs into a synced Supabase account with the admin role, so RLS and realtime apply as that user; public sign-up stays disabled.
+- Dashboard updates come from a realtime subscription on orders that debounces a refetch; aggregate maths lives in the tested dashboard-stats helper using Kuwait time (UTC+3).
 
 - The catalog uses official product-template IDs with an `official-` prefix and CDN image pointers; prices are the observed public retail prices, never arbitrary client totals.
 - Official account, wishlist, support and historical tracking links remain on the source store until authorized integration access is supplied; never imply shared sessions or migrated accounts.
