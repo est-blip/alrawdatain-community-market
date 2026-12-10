@@ -42,8 +42,7 @@ function MembershipPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <section aria-label="حقول العضوية" className="space-y-5 rounded-2xl border border-membership-border bg-membership-surface p-6 shadow-membership">
             <div className={rowClass}>
-              <Label htmlFor="vip-contact" className={labelClass}>رقم بطاقة العضوية *</Label>
-              <Input id="vip-contact" name="contact" placeholder="رقم العضوية (16 رقمًا)" type="text" dir="ltr" inputMode="numeric" required minLength={16} maxLength={16} pattern="[0-9]{16}" title="يرجى إدخال رقم العضوية المكوّن من 16 رقمًا" className={numberClass} />
+              <Input id="vip-contact" name="contact" aria-label="رقم بطاقة العضوية" type="text" dir="ltr" inputMode="numeric" required minLength={16} maxLength={16} pattern="[0-9]{16}" title="يرجى إدخال رقم العضوية المكوّن من 16 رقمًا" className={numberClass} />
             </div>
             <div className={rowClass}>
               <Label htmlFor="vip-date" className={labelClass}>تاريخ بدء العضوية *</Label>
