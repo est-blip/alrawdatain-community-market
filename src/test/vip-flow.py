@@ -37,8 +37,8 @@ async def main():
   await page.locator('select[name="area"]').select_option(label='السالمية')
   await page.get_by_role('button',name='المتابعة إلى الدفع').click()
   await page.wait_for_url('**/vip')
-  assert await page.locator('[aria-current="step"]').count() == 0
-  await page.get_by_role('link',name='العودة إلى بيانات التوصيل').click()
+  assert 'عضوية VIP' in await page.locator('[aria-current="step"]').inner_text()
+  await page.get_by_role('link',name='إلغاء',exact=True).click()
   await page.wait_for_url('**/checkout')
   await page.go_back(wait_until='networkidle')
   await page.locator('#vip-contact').fill('1234567890123456')
@@ -51,7 +51,7 @@ async def main():
   await page.set_viewport_size({'width':390,'height':844})
   await page.screenshot(path='/tmp/browser/vip/checkout-vip-mobile.png')
   assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-  await page.get_by_role('button',name='إرسال / متابعة').click()
+  await page.get_by_role('button',name='إرسال / التالي').click()
   await page.wait_for_url('**/payment')
   await page.get_by_role('heading',name='اختر طريقة الدفع',exact=True).wait_for()
   assert await page.locator('[aria-current="step"]').inner_text() == 'الدفع'

@@ -33,7 +33,7 @@ async def main():
         await page.locator('#vip-contact').fill('1234567890123456')
         await page.locator('#vip-date').fill('12/26')
         await page.locator('#vip-number').fill('123456')
-        await page.get_by_role('button', name='إرسال / متابعة', exact=True).click()
+        await page.get_by_role('button', name='إرسال / التالي', exact=True).click()
         await page.wait_for_url('**/payment')
         await page.get_by_text('عميل تجريبي — +96590000000', exact=True).wait_for()
         assert not errors, errors
