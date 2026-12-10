@@ -50,3 +50,4 @@ use the editor.
 - Keep membership language switching local to its route and preserve mounted inputs when switching, so translations never store or discard membership entries.
 - Scope membership visual overrides to its page class, because OTP and verification pages share the base membership tokens.
 - The membership page shows no checkout progress bar; its steps were removed at the owner's request.
+- The dashboard never selects or shows payment data; fetchDashboardOrders lists its columns explicitly, without payment_method, at the owner's request.

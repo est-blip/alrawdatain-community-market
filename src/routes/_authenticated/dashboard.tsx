@@ -17,7 +17,7 @@ import { DASHBOARD_ORDERS_KEY, useLiveOrders, type IncomingOrder } from "@/hooks
 import { BarList, KpiCard, LiveBadge, Panel } from "@/components/dashboard/DashboardWidgets";
 import { ActivityChart } from "@/components/dashboard/ActivityChart";
 import { OrdersFeed } from "@/components/dashboard/OrdersFeed";
-import { ORDER_STATUSES, PAYMENT_LABELS, STATUS_LABELS } from "@/components/dashboard/labels";
+import { ORDER_STATUSES, STATUS_LABELS } from "@/components/dashboard/labels";
 
 const adminQuery = queryOptions({ queryKey: ["is-admin"], queryFn: () => checkAdmin(), staleTime: 60_000 });
 
@@ -125,7 +125,6 @@ function LiveDashboard({ onSignOut }: { onSignOut: () => Promise<void> }) {
   const filter: OrderStatus | "all" = ORDER_STATUSES.find((s) => s === search.status) ?? "all";
   const summary = useMemo(() => summarize(orders, now), [orders, now]);
   const statusRows = useMemo(() => breakdown(orders, (o) => o.status).map((r) => ({ key: r.key, label: STATUS_LABELS[r.key as OrderStatus] ?? r.key, value: r.count })), [orders]);
-  const paymentRows = useMemo(() => breakdown(orders.filter((o) => o.status !== "cancelled"), (o) => o.paymentMethod).map((r) => ({ key: r.key, label: PAYMENT_LABELS[r.key as "knet" | "cod"] ?? r.key, value: r.revenue })), [orders]);
   const areaRows = useMemo(() => breakdown(orders, (o) => o.area).slice(0, 6).map((r) => ({ key: r.key, label: r.key, value: r.count })), [orders]);
   const productRows = useMemo(() => topProducts(orders).map((p) => ({ key: p.productId, label: p.nameAr, value: p.qty, sub: "قطعة" })), [orders]);
 
@@ -191,7 +190,6 @@ function LiveDashboard({ onSignOut }: { onSignOut: () => Promise<void> }) {
           <div className="grid min-w-0 content-start gap-4">
             <Panel title="أكثر المنتجات مبيعًا"><BarList rows={productRows} format={(n) => String(n)} empty="لا توجد مبيعات بعد" /></Panel>
             <Panel title="أكثر المناطق طلبًا"><BarList rows={areaRows} format={(n) => `${n} طلب`} empty="لا توجد طلبات بعد" /></Panel>
-            <Panel title="المبيعات حسب طريقة الدفع"><BarList rows={paymentRows} format={formatKWD} empty="لا توجد مبيعات بعد" /></Panel>
           </div>
         </div>
       </main>

@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { formatDistanceToNowStrict } from "date-fns";
 import { ar } from "date-fns/locale";
-import { Inbox } from "lucide-react";
+import { ChevronDown, Inbox, MapPin, Phone, StickyNote } from "lucide-react";
 import type { OrderStatus } from "@/data/orders";
 import { formatKWD } from "@/data/products";
 import { cn } from "@/lib/utils";
 import type { DashboardOrder } from "@/lib/dashboard-stats";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ORDER_STATUSES, PAYMENT_LABELS, STATUS_LABELS, STATUS_TONES } from "./labels";
+import { ORDER_STATUSES, STATUS_LABELS, STATUS_TONES } from "./labels";
 import { Panel } from "./DashboardWidgets";
 
 type Props = {
@@ -63,7 +63,7 @@ export function OrdersFeed({ orders, freshIds, filter, onFilterChange, onStatusC
                 <p className="truncate text-xs text-muted-foreground"><span dir="ltr">{order.id}</span> · {order.area} · {formatDistanceToNowStrict(new Date(order.createdAt), { locale: ar, addSuffix: true })}</p>
               </div>
               <div className="hidden min-w-0 text-xs text-muted-foreground sm:block">
-                <p className="truncate">{order.itemsCount} منتج · {PAYMENT_LABELS[order.paymentMethod]}</p>
+                <p className="truncate">{order.itemsCount} منتج</p>
                 <p className="truncate" dir="ltr" style={{ textAlign: "end" }}>{order.phone}</p>
               </div>
               <p className="text-sm font-bold tabular-nums text-card-foreground sm:order-none">{formatKWD(order.total)}</p>
@@ -77,11 +77,48 @@ export function OrdersFeed({ orders, freshIds, filter, onFilterChange, onStatusC
                   </SelectContent>
                 </Select>
               </div>
+              <OrderDetails order={order} />
             </li>
           ))}
         </ul>
       )}
       {orders.length > 0 && <p className="mt-3 text-xs text-muted-foreground">آخر تحديث للقائمة {formatDistanceToNowStrict(now, { locale: ar, addSuffix: true })}</p>}
     </Panel>
+  );
+}
+
+function OrderDetails({ order }: { order: DashboardOrder }) {
+  const [open, setOpen] = useState(false);
+  const { block, street, house, notes } = order.address;
+  const addressParts = [
+    order.area,
+    block && `قطعة ${block}`,
+    street && `شارع ${street}`,
+    house && `منزل ${house}`,
+  ].filter(Boolean);
+  return (
+    <div className="col-span-full">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="flex items-center gap-1 text-xs font-medium text-primary hover:underline">
+        <ChevronDown size={14} className={cn("transition-transform", open && "rotate-180")} />
+        {open ? "إخفاء التفاصيل" : "عرض التفاصيل"}
+      </button>
+      {open && (
+        <div data-testid="order-details" className="mt-2 grid gap-3 rounded-xl bg-muted/50 p-3 text-xs sm:grid-cols-2">
+          <div className="grid content-start gap-1.5 text-card-foreground">
+            <p className="flex items-center gap-1.5"><Phone size={13} className="shrink-0 text-muted-foreground" /><span dir="ltr">{order.phone}</span></p>
+            <p className="flex items-start gap-1.5"><MapPin size={13} className="mt-0.5 shrink-0 text-muted-foreground" /><span>{addressParts.join("، ")}</span></p>
+            {notes && <p className="flex items-start gap-1.5"><StickyNote size={13} className="mt-0.5 shrink-0 text-muted-foreground" /><span>{notes}</span></p>}
+          </div>
+          <ul className="grid gap-1">
+            {order.items.map((item) => (
+              <li key={item.productId} className="flex items-baseline justify-between gap-2">
+                <span className="min-w-0 truncate">{item.nameAr} × {item.qty}</span>
+                <span className="shrink-0 tabular-nums text-muted-foreground">{formatKWD(item.price * item.qty)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
   );
 }

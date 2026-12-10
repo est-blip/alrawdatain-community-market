@@ -14,6 +14,4 @@ export const STATUS_TONES: Record<OrderStatus, string> = {
   cancelled: "bg-destructive/10 text-destructive ring-destructive/30",
 };
 
-export const PAYMENT_LABELS: Record<"knet" | "cod", string> = { knet: "كي نت", cod: "الدفع عند الاستلام" };
-
 export const ORDER_STATUSES: OrderStatus[] = ["new", "processing", "delivered", "cancelled"];
