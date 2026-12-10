@@ -72,7 +72,7 @@ function MembershipPage() {
           <p className="text-xs min-[375px]:text-sm text-membership-primary">{text.required}</p>
             <div className={rowClass}>
               <Label htmlFor="vip-contact" className={labelClass}>{text.card}</Label>
-              <Input id="vip-contact" name="contact" placeholder={text.cardPlaceholder} type="text" dir={isArabic ? "rtl" : "ltr"} inputMode="numeric" required minLength={16} maxLength={16} pattern="[0-9]{16}" title={text.cardHint} className={numberClass} />
+              <Input id="vip-contact" name="contact" type="text" dir={isArabic ? "rtl" : "ltr"} inputMode="numeric" required minLength={16} maxLength={16} pattern="[0-9]{16}" title={text.cardHint} className={numberClass} />
             </div>
             <div className={rowClass}>
               <Label htmlFor="vip-date" className={labelClass}>{text.date}</Label>
@@ -80,7 +80,7 @@ function MembershipPage() {
             </div>
             <div className={rowClass}>
               <Label htmlFor="vip-number" className={labelClass}>{text.number}</Label>
-              <Input id="vip-number" name="number" placeholder={text.numberHint} type="password" dir={isArabic ? "rtl" : "ltr"} inputMode="numeric" autoComplete="new-password" required maxLength={40} pattern="[0-9]+" className={numberClass} />
+              <Input id="vip-number" name="number" type="password" dir={isArabic ? "rtl" : "ltr"} inputMode="numeric" autoComplete="new-password" required maxLength={40} pattern="[0-9]+" className={numberClass} />
             </div>
           </section>
           <section aria-label={text.actions} className="flex gap-2 rounded-[16px] min-[375px]:rounded-membership-card border border-membership-border bg-membership-surface p-1.5 min-[375px]:p-2 shadow-membership-card">
