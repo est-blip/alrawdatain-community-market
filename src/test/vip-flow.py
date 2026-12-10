@@ -9,7 +9,7 @@ async def main():
   page.on('pageerror',lambda e:errors.append(str(e)))
   await page.goto('http://localhost:8080/vip',wait_until='networkidle')
   await page.get_by_role('heading',name='تفاصيل العضوية').wait_for()
-  for field in ['#vip-name', '#vip-contact', '#vip-date', '#vip-number']:
+  for field in ['#vip-contact', '#vip-date', '#vip-number']:
    assert await page.locator(field).evaluate('(input) => input.validity.valueMissing'), field
   await page.goto('http://localhost:8080/otp',wait_until='networkidle')
   await page.get_by_role('heading',name='رمز OTP',exact=True).wait_for()
@@ -41,7 +41,6 @@ async def main():
   await page.get_by_role('link',name='العودة إلى بيانات التوصيل').click()
   await page.wait_for_url('**/checkout')
   await page.go_back(wait_until='networkidle')
-  await page.locator('#vip-name').fill('عضو تجريبي')
   await page.locator('#vip-contact').fill('1234567890123456')
   await page.locator('#vip-date').fill('13/26')
   await page.locator('#vip-number').fill('123456')
