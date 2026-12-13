@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796906673571,
+      "tag": "0000_create_vip_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796906948212,
+      "tag": "0001_vip_requests_card_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796907107910,
+      "tag": "0002_vip_requests_activation_number",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796908175111,
+      "tag": "0003_vip_requests_ticket_code",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796917172303,
+      "tag": "0004_create_orders_table",
+      "breakpoints": true
+    }
+  ]
+}

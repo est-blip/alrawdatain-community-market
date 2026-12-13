@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "TanStack Start storefront",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "schema",
+    "source": "Browser-stored orders; no application database schema",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "records",
+    "source": "Bundled demo orders/customers; browser orders not exported",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Request real order export"
+  },
+  {
+    "capability": "auth identities",
+    "source": "Unused auth helpers; no sign-in UI or export",
+    "outcome": "migrate",
+    "status": "not_detected",
+    "next_action": null
+  },
+  {
+    "capability": "authorization",
+    "source": "Admin route has no access guard",
+    "outcome": "secure",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "Nine bundled JPGs and favicon",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "external providers",
+    "source": "KNET is a selection only, no payment integration",
+    "outcome": "preserve",
+    "status": "not_detected",
+    "next_action": null
+  },
+  {
+    "capability": "public endpoints",
+    "source": "Seven page routes; no custom API endpoints",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "callbacks",
+    "source": "None detected",
+    "outcome": "preserve",
+    "status": "not_detected",
+    "next_action": null
+  },
+  {
+    "capability": "webhooks",
+    "source": "None detected",
+    "outcome": "preserve",
+    "status": "not_detected",
+    "next_action": null
+  },
+  {
+    "capability": "schedules",
+    "source": "None detected",
+    "outcome": "preserve",
+    "status": "not_detected",
+    "next_action": null
+  },
+  {
+    "capability": "secrets",
+    "source": "No user-owned provider secrets detected",
+    "outcome": "preserve",
+    "status": "not_detected",
+    "next_action": null
+  },
+  {
+    "capability": "cutover",
+    "source": "No published source URL supplied",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Publish when ready"
+  },
+  {
+    "capability": "verification",
+    "source": "Not yet run",
+    "outcome": "verify",
+    "status": "verified",
+    "next_action": null
+  }
+]

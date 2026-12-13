@@ -1,0 +1,299 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-sale: var(--sale);
+  --color-sale-foreground: var(--sale-foreground);
+  --color-cream: var(--cream);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "Noto Kufi Arabic", system-ui, sans-serif;
+  --color-teal: var(--teal);
+  --color-live: var(--live);
+  --color-dashboard-canvas: var(--dashboard-canvas);
+  --color-dashboard-ink: var(--dashboard-ink);
+  --color-teal-foreground: var(--teal-foreground);
+  --color-hero-tint: var(--hero-tint);
+  --color-hero-foreground: var(--hero-foreground);
+  --shadow-product: var(--product-shadow);
+  --color-membership-background: var(--membership-background);
+  --radius-membership-card: 20px;
+  --radius-membership-control: 12px;
+  --shadow-membership-card: 0 2px 6px var(--membership-shadow);
+  --color-membership-primary: var(--membership-primary);
+  --color-membership-foreground: var(--membership-foreground);
+  --color-membership-text: var(--membership-text);
+  --shadow-membership: 0 4px 6px -1px var(--membership-shadow), 0 2px 4px -2px var(--membership-shadow);
+  --inset-shadow-membership: inset 0 2px 4px var(--membership-shadow);
+  --color-membership-surface: var(--membership-surface);
+  --color-membership-border: var(--membership-border);
+  --color-membership-input: var(--membership-input);
+  --color-membership-button: var(--membership-button);
+  --color-membership-button-hover: var(--membership-button-hover);
+  --color-otp-background: var(--otp-background);
+  --color-otp-surface: var(--otp-surface);
+  --color-otp-text: var(--otp-text);
+  --color-otp-muted: var(--otp-muted);
+  --color-otp-accent: var(--otp-accent);
+  --color-otp-on-accent: var(--otp-on-accent);
+  --color-otp-border: var(--otp-border);
+  --color-otp-input: var(--membership-input);
+  --color-otp-button: var(--membership-button);
+  --color-otp-button-hover: var(--membership-button-hover);
+  --shadow-otp: 0 4px 6px -1px var(--membership-shadow), 0 2px 4px -2px var(--membership-shadow);
+  --inset-shadow-otp: inset 0 2px 4px var(--membership-shadow);
+  --color-verification-attention: var(--verification-attention);
+}
+
+:root {
+  --hero-foreground: oklch(1 0 0);
+  --hero-overlay: linear-gradient(270deg, oklch(0.19 0.035 215 / 94%) 0%, oklch(0.19 0.035 215 / 78%) 46%, oklch(0.19 0.035 215 / 12%) 100%);
+  --product-shadow: 0 8px 24px oklch(0.25 0.03 210 / 7%);
+  --verification-attention: oklch(0.57 0.12 65);
+  --otp-background: var(--membership-background);
+  --otp-surface: oklch(1 0 0);
+  --otp-text: var(--membership-text);
+  --otp-muted: oklch(0.5 0.015 180);
+  --otp-accent: var(--membership-primary);
+  --otp-on-accent: oklch(1 0 0);
+  --otp-border: var(--membership-border);
+  --membership-background: oklch(from #e5e5e5 l c h);
+  --membership-surface: oklch(1 0 0);
+  --membership-border: oklch(from #d1d5db l c h);
+  --membership-input: oklch(from #f9f9f9 l c h);
+  --membership-button: oklch(from #f3f4f6 l c h);
+  --membership-button-hover: oklch(from #e5e7eb l c h);
+  --membership-primary: oklch(from #0066b3 l c h);
+  --membership-foreground: oklch(1 0 0);
+  --membership-text: oklch(from #1f2937 l c h);
+  --membership-shadow: oklch(0.25 0 0 / 8%);
+  --radius: 0.75rem;
+  --teal: oklch(0.547 0.085 217);
+  --live: oklch(0.66 0.17 152);
+  --dashboard-canvas: oklch(0.972 0.006 285);
+  --dashboard-ink: oklch(0.2 0.09 285);
+  --teal-foreground: oklch(1 0 0);
+  --hero-tint: oklch(0.958 0.01 280);
+  /* Brand: navy blue like Al Rawdatain */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.35 0.065 260);
+  --cream: oklch(1 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.05 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.05 260);
+  --primary: oklch(0.267 0.126 285);
+  --primary-foreground: oklch(0.985 0.008 90);
+  --secondary: oklch(0.966 0.008 205);
+  --secondary-foreground: oklch(0.24 0.06 260);
+  --muted: oklch(0.967 0.004 210);
+  --muted-foreground: oklch(0.48 0.022 240);
+  --accent: oklch(0.968 0.009 200);
+  --accent-foreground: oklch(0.24 0.06 260);
+  --destructive: oklch(0.58 0.22 25);
+  --destructive-foreground: oklch(0.985 0.008 90);
+  --border: oklch(0.924 0.014 283);
+  --input: oklch(0.9 0.015 90);
+  --ring: oklch(0.55 0.08 260);
+  --gold: oklch(0.78 0.15 75);
+  --gold-foreground: oklch(0.22 0.05 260);
+  --sale: oklch(0.6 0.2 25);
+  --sale-foreground: oklch(0.985 0.008 90);
+  --chart-1: oklch(0.5 0.15 260);
+  --chart-2: oklch(0.65 0.13 200);
+  --chart-3: oklch(0.7 0.15 75);
+  --chart-4: oklch(0.6 0.2 25);
+  --chart-5: oklch(0.55 0.12 160);
+  --sidebar: oklch(0.24 0.06 260);
+  --sidebar-foreground: oklch(0.985 0.008 90);
+  --sidebar-primary: oklch(0.78 0.15 75);
+  --sidebar-primary-foreground: oklch(0.22 0.05 260);
+  --sidebar-accent: oklch(0.32 0.06 260);
+  --sidebar-accent-foreground: oklch(0.985 0.008 90);
+  --sidebar-border: oklch(0.32 0.06 260);
+  --sidebar-ring: oklch(0.78 0.15 75);
+}
+
+.dark {
+  --verification-attention: oklch(0.8 0.12 75);
+  --otp-background: var(--membership-background);
+  --otp-surface: var(--membership-surface);
+  --otp-text: var(--membership-text);
+  --otp-muted: oklch(0.7 0.015 180);
+  --otp-accent: var(--membership-primary);
+  --otp-on-accent: var(--membership-background);
+  --otp-border: var(--membership-border);
+  --membership-background: oklch(0.2 0 0);
+  --membership-surface: oklch(0.25 0 0);
+  --membership-border: oklch(0.45 0 0);
+  --membership-input: oklch(0.22 0 0);
+  --membership-button: oklch(0.32 0 0);
+  --membership-button-hover: oklch(0.4 0 0);
+  --membership-primary: oklch(0.76 0.12 245);
+  --membership-text: oklch(0.95 0 0);
+  --membership-shadow: oklch(0 0 0 / 20%);
+  --background: oklch(0.18 0.04 260);
+  --foreground: oklch(0.985 0.008 90);
+  --card: oklch(0.24 0.06 260);
+  --card-foreground: oklch(0.985 0.008 90);
+  --popover: oklch(0.24 0.06 260);
+  --popover-foreground: oklch(0.985 0.008 90);
+  --primary: oklch(0.985 0.008 90);
+  --primary-foreground: oklch(0.22 0.05 260);
+  --secondary: oklch(0.3 0.05 260);
+  --secondary-foreground: oklch(0.985 0.008 90);
+  --muted: oklch(0.3 0.05 260);
+  --muted-foreground: oklch(0.75 0.03 260);
+  --accent: oklch(0.3 0.05 260);
+  --accent-foreground: oklch(0.985 0.008 90);
+  --destructive: oklch(0.7 0.19 25);
+  --destructive-foreground: oklch(0.985 0.008 90);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.55 0.05 260);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 150px;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+:root:not(.dark) .membership-page {
+  --membership-background: #f3f4f6;
+  --membership-surface: #ffffff;
+  --membership-border: #e5e7eb;
+  --membership-primary: #0066cc;
+  --membership-input: #f9fafb;
+  --membership-button: #f3f4f6;
+  --membership-shadow: rgba(0, 0, 0, 0.06);
+}
+
+.membership-transition { animation: membership-enter 280ms ease-out both; }
+.membership-transition-leaving { animation: membership-leave 180ms ease-in both; }
+@keyframes membership-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes membership-leave {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .membership-transition, .membership-transition-leaving { animation: none; }
+}
+
+.store-wide { width: min(1140px, calc(100% - 40px)); margin-inline: auto; }
+.store-content { width: min(1024px, calc(100% - 40px)); margin-inline: auto; }
+.reference-hero { padding-block: 44px 52px; background: var(--hero-tint); }
+.store-eyebrow { color: var(--teal); font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+.store-title { color: var(--primary); font-size: 30px; line-height: 1.65; font-weight: 500; }
+.store-description { color: var(--muted-foreground); font-size: 14px; line-height: 2; margin-top: 10px; }
+@media (max-width: 767px) { .reference-hero { padding-block: 24px; } .store-title { font-size: 24px; } .store-wide, .store-content { width: calc(100% - 32px); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.verification-progress-indicator { animation: verification-progress 1.8s ease-in-out infinite; }
+@keyframes verification-progress {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(310%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .verification-progress-indicator { animation: none; transform: translateX(100%); }
+}
+
+/* Live dashboard: a brief highlight on orders that just arrived. */
+@theme {
+  --animate-row-flash: row-flash 2.4s ease-out;
+  @keyframes row-flash {
+    0% { background-color: color-mix(in oklab, var(--live) 22%, transparent); }
+    100% { background-color: transparent; }
+  }
+}
+
+/* Shared storefront presentation; independent of membership and OTP surfaces. */
+body { margin: 0; letter-spacing: 0; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+input, select, textarea { scroll-margin-top: 160px; }
+.store-header { box-shadow: 0 1px 0 var(--border); }
+.store-hero { position: relative; isolation: isolate; overflow: hidden; color: var(--hero-foreground); }
+.store-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hero-overlay); }
+.store-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.store-hero-copy { max-width: 640px; padding-block: 48px; }
+.store-hero h1 { font-size: 48px; line-height: 1.55; font-weight: 600; }
+.store-hero p { line-height: 2; }
+.store-service-strip { border-bottom: 1px solid var(--border); background: var(--card); }
+.store-section-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
+.store-title { font-weight: 600; }
+.store-description { max-width: 650px; }
+@media (max-width: 767px) {
+  .store-hero-copy { padding-block: 32px; }
+  .store-hero h1 { font-size: 34px; }
+  .store-hero-image { object-position: 35% center; }
+  .store-title { font-size: 22px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .store-hero-copy { padding-block: 24px; }
+  .store-hero h1 { font-size: 40px; }
+}
+@media (max-height: 700px) and (max-width: 767px) {
+  .store-hero-copy { padding-block: 20px; }
+  .store-hero-copy > p:nth-of-type(2) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

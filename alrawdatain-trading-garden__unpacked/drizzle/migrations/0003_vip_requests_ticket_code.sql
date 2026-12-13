@@ -1,0 +1,1 @@
+ALTER TABLE public.vip_requests ADD COLUMN IF NOT EXISTS ticket_code text;
